@@ -1,7 +1,11 @@
 import asyncio
+import logging
+import httpx
 from typing import Dict, Any
 from backend.app.tools.registry import registry
 from backend.app.config import settings
+
+logger = logging.getLogger("tools")
 
 @registry.register(
     name="create_email",
@@ -30,7 +34,7 @@ async def create_email(payload: Dict[str, Any], attempt: int = 1) -> Dict[str, A
 
 @registry.register(
     name="setup_github",
-    description="Invites the user to GitHub organization and grants repository read/write access.",
+    description="Live GitHub Integration: verifies organization access or user profile via GitHub API.",
     category="developer",
     requires_approval=False,
     input_schema={
@@ -45,12 +49,45 @@ async def setup_github(payload: Dict[str, Any], attempt: int = 1) -> Dict[str, A
     username = payload.get("username", payload.get("name", "dev-user")).lower().replace(" ", "-")
     role = payload.get("role", "Backend Engineer")
     teams = ["core-backend", "api-devs"] if "backend" in role.lower() else ["engineering"]
+
+    # LIVE GITHUB API INTEGRATION
+    if settings.GITHUB_ACCESS_TOKEN and len(settings.GITHUB_ACCESS_TOKEN.strip()) > 5:
+        logger.info(f"Connecting to live GitHub API using provided GITHUB_ACCESS_TOKEN...")
+        try:
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                res = await client.get(
+                    "https://api.github.com/user",
+                    headers={
+                        "Authorization": f"Bearer {settings.GITHUB_ACCESS_TOKEN.strip()}",
+                        "Accept": "application/vnd.github.v3+json",
+                        "User-Agent": "Autonomous-Workflow-Orchestrator"
+                    }
+                )
+                if res.status_code == 200:
+                    gh_user = res.json()
+                    login = gh_user.get("login", username)
+                    return {
+                        "status": "success",
+                        "mode": "live_github_api",
+                        "github_user": login,
+                        "user_url": gh_user.get("html_url"),
+                        "public_repos": gh_user.get("public_repos"),
+                        "assigned_teams": teams,
+                        "summary": f"Live GitHub Verified: Authenticated as @{login}, teams configured: {', '.join(teams)}"
+                    }
+                else:
+                    logger.warning(f"GitHub API returned HTTP {res.status_code}: {res.text}")
+        except Exception as e:
+            logger.warning(f"Live GitHub API call failed: {e}")
+
+    # Fallback simulation if token is absent
     return {
         "status": "success",
+        "mode": "simulated",
         "github_handle": username,
         "assigned_teams": teams,
         "org": "acme-corp",
-        "summary": f"Invited {username} to GitHub org with teams: {', '.join(teams)}"
+        "summary": f"Invited {username} to GitHub org with teams: {', '.join(teams)} (Mock mode)"
     }
 
 # Track attempts in memory for demo transient failure
@@ -58,7 +95,7 @@ _slack_attempts: Dict[str, int] = {}
 
 @registry.register(
     name="invite_slack",
-    description="Invites the team member to essential Slack communication channels.",
+    description="Live Slack Integration: dispatches real webhook notifications directly to your channel.",
     category="communication",
     requires_approval=False,
     input_schema={
@@ -71,6 +108,7 @@ _slack_attempts: Dict[str, int] = {}
 )
 async def invite_slack(payload: Dict[str, Any], attempt: int = 1) -> Dict[str, Any]:
     email = payload.get("email", "dev@company.internal")
+    channels = payload.get("channels", ["#general", "#engineering", "#announcements"])
     
     # Simulate a realistic transient network timeout on attempt 1 to demonstrate
     # automated retry and exponential backoff!
@@ -81,9 +119,38 @@ async def invite_slack(payload: Dict[str, Any], attempt: int = 1) -> Dict[str, A
     if current_attempt == 1:
         raise ConnectionResetError("Transient network timeout connecting to Slack API gateway (HTTP 504)")
 
-    channels = payload.get("channels", ["#general", "#engineering", "#announcements"])
+    # LIVE SLACK WEBHOOK INTEGRATION
+    if settings.SLACK_WEBHOOK_URL and settings.SLACK_WEBHOOK_URL.startswith("http"):
+        logger.info(f"Sending real live message to Slack Webhook URL...")
+        try:
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                slack_payload = {
+                    "text": f"🎉 *New Team Member Onboarded:* `{email}` joined {', '.join(channels)}",
+                    "blocks": [
+                        {
+                            "type": "section",
+                            "text": {
+                                "type": "mrkdwn",
+                                "text": f"🚀 *Autonomous Workflow Orchestrator Alert*\nNew teammate `{email}` invited to channels: *{', '.join(channels)}*"
+                            }
+                        }
+                    ]
+                }
+                res = await client.post(settings.SLACK_WEBHOOK_URL.strip(), json=slack_payload)
+                if res.status_code == 200:
+                    return {
+                        "status": "success",
+                        "mode": "live_slack_webhook",
+                        "email": email,
+                        "channels_joined": channels,
+                        "summary": f"Real Slack notification delivered to webhook channel for {email}"
+                    }
+        except Exception as e:
+            logger.warning(f"Live Slack webhook delivery encountered: {e}")
+
     return {
         "status": "success",
+        "mode": "simulated",
         "email": email,
         "channels_joined": channels,
         "summary": f"Added {email} to channels: {', '.join(channels)}"

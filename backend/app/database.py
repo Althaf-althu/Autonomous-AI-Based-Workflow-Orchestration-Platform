@@ -1,13 +1,19 @@
+import ssl
 from typing import AsyncGenerator
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 from sqlalchemy.orm import declarative_base
 from backend.app.config import settings
 
 # Configure engine based on driver
-# If using SQLite, ensure check_same_thread=False
 connect_args = {}
 if "sqlite" in settings.DATABASE_URL:
     connect_args["check_same_thread"] = False
+elif "postgresql" in settings.DATABASE_URL:
+    # Supabase / Remote Postgres requires SSL
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    connect_args["ssl"] = ctx
 
 engine = create_async_engine(
     settings.DATABASE_URL,
