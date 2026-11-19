@@ -1,0 +1,18 @@
+# Core Web Framework & ASGI Server
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+
+# Database & Async Drivers (PostgreSQL for Supabase, SQLite for Local)
+sqlalchemy[asyncio]>=2.0.35
+greenlet>=3.1.0
+aiosqlite>=0.20.0
+asyncpg>=0.29.0
+
+# Data Validation & Settings Management
+pydantic>=2.8.0
+pydantic-settings>=2.4.0
+python-dotenv>=1.0.1
+
+# HTTP Client & LLM Gateway (OpenRouter OpenAI-compatible)
+httpx>=0.27.0
+openai>=1.45.0
