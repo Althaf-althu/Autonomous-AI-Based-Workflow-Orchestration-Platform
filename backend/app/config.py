@@ -21,7 +21,7 @@ class Settings(BaseSettings):
 
     # Server & Execution
     BACKEND_HOST: str = "0.0.0.0"
-    BACKEND_PORT: int = 8000
+    BACKEND_PORT: int = 8002
     FRONTEND_URL: str = "http://localhost:5173"
     STEP_EXECUTION_DELAY: float = 1.2
 
