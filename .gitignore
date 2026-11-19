@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.sqlite3
+*.db
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+*.local
+
+# Environment & API Keys (Strictly Ignored)
+config/.env
+config/*.key
+config/secrets/
+.env
+.env.local
+*.pem
+
+# IDE & OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
