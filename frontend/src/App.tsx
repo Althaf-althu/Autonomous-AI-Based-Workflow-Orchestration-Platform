@@ -116,10 +116,10 @@ export const App: React.FC = () => {
           </div>
           <div className="flex flex-col">
             <span className="text-xs font-bold tracking-[0.2em] text-white uppercase font-sans group-hover:text-[#F5B35C] transition-colors">
-              NOTOSAN ORCHESTRATOR
+              ORCHESTRATOR
             </span>
             <span className="text-[9px] text-[#A394B8] font-mono tracking-wider">
-              能登山 · AGENTIC DAG ENGINE
+              AUTONOMOUS AI WORKFLOWS
             </span>
           </div>
         </div>
@@ -198,24 +198,12 @@ export const App: React.FC = () => {
         <div className="absolute inset-0 pointer-events-none opacity-25 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#E87459] via-[#F5B35C]/30 to-transparent blur-3xl"></div>
 
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center relative z-10">
-          {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#251A3B]/80 border border-[#4B3673]/60 text-[#F5B35C] text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase mb-3 shadow-sm backdrop-blur-md">
-            <span>山 JOURNEY TO AUTONOMOUS FRONTIERS</span>
-            <span className="w-1 h-1 rounded-full bg-[#E87459]"></span>
-            <span>NOTOSAN</span>
-          </div>
-
-          {/* Giant Editorial Serif Heading (matching the pin's "VISITE" typography) */}
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl tracking-tight text-white uppercase drop-shadow-md mb-2">
+          {/* Pure Heading: ORCHESTRATE */}
+          <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-white uppercase drop-shadow-md mb-6">
             ORCHESTRATE
           </h1>
 
-          {/* Subtitle */}
-          <p className="text-xs sm:text-sm text-[#D0C4E0] max-w-lg font-normal leading-relaxed mb-6">
-            Agentic DAG decomposition, real-time visual graph synthesis, and consequential human-in-the-loop governance.
-          </p>
-
-          {/* Objective Prompt Bar with Notosan High-Contrast White Pill Button */}
+          {/* Objective Prompt Bar with High-Contrast White Pill Button */}
           <div className="w-full max-w-2xl flex flex-col sm:flex-row items-center gap-2.5">
             <div className="relative flex-1 w-full">
               <input

@@ -25,7 +25,7 @@ export const AnimatedEdge: React.FC<EdgeProps> = ({
   const isActive = (data as any)?.isActive;
   const isCompleted = (data as any)?.isCompleted;
 
-  // Notosan Twilight & Sunset Mountain Palette: Deep twilight stroke, golden sunset glow
+  // Twilight & Sunset Mountain Palette: Deep twilight stroke, golden sunset glow
   let strokeColor = '#362752'; // subtle deep twilight purple
   let strokeDasharray = '5,5';
   let animationClass = '';
