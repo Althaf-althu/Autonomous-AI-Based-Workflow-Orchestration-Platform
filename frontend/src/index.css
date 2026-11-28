@@ -11,14 +11,25 @@
   }
 }
 
-html, body, #root {
+html {
+  scroll-behavior: smooth;
   height: 100%;
-  width: 100%;
+}
+
+body {
+  min-height: 100%;
   margin: 0;
   padding: 0;
-  overflow: hidden;
   background-color: #0E0917;
   color: #FFFFFF;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 ::selection {
@@ -28,8 +39,8 @@ html, body, #root {
 
 /* Custom twilight scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {

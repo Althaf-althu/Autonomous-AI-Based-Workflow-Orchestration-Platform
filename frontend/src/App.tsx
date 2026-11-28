@@ -57,14 +57,6 @@ export const App: React.FC = () => {
       setWorkflow(created);
       setSelectedTask(null);
       setLayoutMode('split');
-      
-      // Smoothly scroll down to the workspace once planned
-      setTimeout(() => {
-        const workspaceEl = document.getElementById('workspace-view');
-        if (workspaceEl) {
-          workspaceEl.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 150);
     } catch (err: any) {
       alert(`Error creating workflow: ${err.message}`);
     } finally {
@@ -112,13 +104,17 @@ export const App: React.FC = () => {
     <div className="min-h-screen w-full bg-[#0E0917] text-[#FDF8F0] flex flex-col overflow-x-hidden selection:bg-[#E87459] selection:text-white">
       {/* 1. Sticky Navigation Bar */}
       <nav className="sticky top-0 z-40 border-b border-[#251A3B]/90 bg-[#120D1D]/95 backdrop-blur-md px-4 sm:px-6 py-2.5 shrink-0 flex items-center justify-between gap-3">
-        {/* Brand Logo & Eyebrow */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#E87459] via-[#F5B35C] to-white flex items-center justify-center text-[#0E0917] font-bold text-xs shadow-[0_0_12px_rgba(245,179,92,0.4)]">
+        {/* Brand Logo & Eyebrow (Clickable to scroll to top) */}
+        <div
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="flex items-center gap-2.5 shrink-0 cursor-pointer group"
+          title="Click to scroll to top"
+        >
+          <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#E87459] via-[#F5B35C] to-white flex items-center justify-center text-[#0E0917] font-bold text-xs shadow-[0_0_12px_rgba(245,179,92,0.4)] group-hover:scale-105 transition-transform">
             ✦
           </div>
           <div className="flex flex-col">
-            <span className="text-xs font-bold tracking-[0.2em] text-white uppercase font-sans">
+            <span className="text-xs font-bold tracking-[0.2em] text-white uppercase font-sans group-hover:text-[#F5B35C] transition-colors">
               NOTOSAN ORCHESTRATOR
             </span>
             <span className="text-[9px] text-[#A394B8] font-mono tracking-wider">
@@ -129,8 +125,18 @@ export const App: React.FC = () => {
 
         {/* Navigation Links */}
         <div className="hidden md:flex items-center gap-6 text-xs font-medium text-[#A394B8]">
-          <span className="text-white hover:text-[#F5B35C] cursor-pointer transition-colors">Workspace Canvas</span>
-          <span className="hover:text-white cursor-pointer transition-colors">Live Narrative</span>
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="hover:text-[#F5B35C] transition-colors"
+          >
+            Heading & Overview
+          </button>
+          <button
+            onClick={() => document.getElementById('workspace-view')?.scrollIntoView({ behavior: 'smooth' })}
+            className="text-white hover:text-[#F5B35C] transition-colors"
+          >
+            Workspace Canvas
+          </button>
           <span className="hover:text-white cursor-pointer transition-colors">Governance & HITL</span>
         </div>
 
