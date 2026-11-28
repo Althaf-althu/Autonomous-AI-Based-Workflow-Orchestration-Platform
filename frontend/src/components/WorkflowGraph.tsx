@@ -99,7 +99,7 @@ export const WorkflowGraph: React.FC<WorkflowGraphProps> = ({
   }, [tasks, selectedTask, onSelectTask]);
 
   return (
-    <div className="w-full h-full relative bg-[#0D0C0A]">
+    <div className="w-full h-full relative bg-[#0C0A08]">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -115,8 +115,8 @@ export const WorkflowGraph: React.FC<WorkflowGraphProps> = ({
         proOptions={{ hideAttribution: true }}
       >
         {/* Subtle white & light brown dots mimicking spotted deer coat */}
-        <Background variant={BackgroundVariant.Dots} gap={26} size={1.6} color="rgba(222, 184, 135, 0.22)" />
-        <Controls className="!bg-[#181512] !border-[#332C25] !text-[#DEB887] fill-[#DEB887]" />
+        <Background variant={BackgroundVariant.Dots} gap={28} size={1.5} color="rgba(194, 142, 82, 0.18)" />
+        <Controls className="!bg-[#14100C] !border-[#241C15] !text-[#DEB887] fill-[#DEB887] !rounded-lg" />
         <MiniMap
           nodeColor={(n: any) => {
             const status = n.data?.task?.status;
@@ -124,10 +124,10 @@ export const WorkflowGraph: React.FC<WorkflowGraphProps> = ({
             if (status === 'running') return '#DEB887';
             if (status === 'waiting_approval') return '#C28E52';
             if (status === 'failed') return '#C85547';
-            return '#2E2721';
+            return '#261E17';
           }}
-          className="!bg-[#14120E] !border-[#332C25] !rounded-xl"
-          maskColor="rgba(13, 12, 10, 0.82)"
+          className="!bg-[#120E0B] !border-[#241C15] !rounded-xl"
+          maskColor="rgba(12, 10, 8, 0.85)"
         />
       </ReactFlow>
     </div>
