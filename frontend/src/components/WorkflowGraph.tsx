@@ -109,6 +109,9 @@ export const WorkflowGraph: React.FC<WorkflowGraphProps> = ({
         fitViewOptions={{ padding: 0.25 }}
         minZoom={0.2}
         maxZoom={1.5}
+        zoomOnScroll={false}
+        zoomOnPinch={true}
+        preventScrolling={false}
         proOptions={{ hideAttribution: true }}
       >
         {/* Subtle sunset starlight dots across deep twilight canvas */}
