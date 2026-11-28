@@ -9,11 +9,9 @@ import {
   AlertTriangle,
   Terminal,
   Check,
-  Ban,
-  Sliders
+  Ban
 } from 'lucide-react';
 import { Task, AuditLog } from '../types';
-import { SettingsBox } from './SettingsBox';
 
 interface LiveExecutionFeedProps {
   tasks: Task[];
@@ -23,8 +21,6 @@ interface LiveExecutionFeedProps {
   onApprove: (taskId: string, editedPayload?: Record<string, any>) => Promise<void>;
   onReject: (taskId: string) => Promise<void>;
   workflowStatus: string;
-  onSelectPreset?: (objective: string) => void;
-  initialTab?: 'story' | 'audit' | 'settings';
 }
 
 export const LiveExecutionFeed: React.FC<LiveExecutionFeedProps> = ({
@@ -35,19 +31,10 @@ export const LiveExecutionFeed: React.FC<LiveExecutionFeedProps> = ({
   onApprove,
   onReject,
   workflowStatus,
-  onSelectPreset,
-  initialTab = 'story',
 }) => {
-  const [viewMode, setViewMode] = useState<'story' | 'audit' | 'settings'>(initialTab);
+  const [viewMode, setViewMode] = useState<'story' | 'audit'>('story');
   const scrollRef = useRef<HTMLDivElement>(null);
   const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
-
-  // Auto-switch to story if a workflow starts running
-  useEffect(() => {
-    if (tasks.length > 0 && viewMode === 'settings') {
-      // keep settings if user chose it, or allow easy switching
-    }
-  }, [tasks.length]);
 
   // Auto-scroll when new tasks/logs change
   useEffect(() => {
@@ -87,33 +74,23 @@ export const LiveExecutionFeed: React.FC<LiveExecutionFeedProps> = ({
         <div className="flex items-center justify-between gap-2 mb-2.5">
           <div className="flex items-center gap-2">
             <div className="p-1.5 rounded-lg bg-[#F5B35C]/15 border border-[#F5B35C]/35 text-[#F5B35C]">
-              {viewMode === 'settings' ? (
-                <Sliders className="w-4 h-4 text-[#F5B35C]" />
-              ) : (
-                <Activity className="w-4 h-4 animate-pulse" />
-              )}
+              <Activity className="w-4 h-4 animate-pulse" />
             </div>
             <div>
               <h3 className="text-xs sm:text-sm font-bold text-white tracking-wide">
-                {viewMode === 'settings'
-                  ? 'Platform Settings & Presets'
-                  : viewMode === 'audit'
-                  ? 'Audit Event Log'
-                  : 'Live Execution Stream'}
+                {viewMode === 'audit' ? 'Audit Event Log' : 'Live Execution Stream'}
               </h3>
               <p className="text-[10px] text-[#A394B8]">
-                {viewMode === 'settings'
-                  ? 'Configure models, governance & load templates'
-                  : 'Real-time step narrative & progress'}
+                Real-time step narrative & progress
               </p>
             </div>
           </div>
 
-          {/* View Mode Toggle: Live Story | Audit | Settings */}
+          {/* View Mode Toggle: Live Story | Audit */}
           <div className="flex items-center bg-[#1D142E] p-0.5 rounded-xl border border-[#362752] text-[11px] font-medium">
             <button
               onClick={() => setViewMode('story')}
-              className={`px-2.5 py-1 rounded-lg transition-all ${
+              className={`px-3 py-1 rounded-lg transition-all ${
                 viewMode === 'story'
                   ? 'bg-gradient-to-r from-[#F5B35C] to-[#E87459] text-[#0E0917] font-bold shadow-sm'
                   : 'text-[#A394B8] hover:text-white'
@@ -123,7 +100,7 @@ export const LiveExecutionFeed: React.FC<LiveExecutionFeedProps> = ({
             </button>
             <button
               onClick={() => setViewMode('audit')}
-              className={`px-2 py-1 rounded-lg transition-all ${
+              className={`px-3 py-1 rounded-lg transition-all ${
                 viewMode === 'audit'
                   ? 'bg-gradient-to-r from-[#F5B35C] to-[#E87459] text-[#0E0917] font-bold shadow-sm'
                   : 'text-[#A394B8] hover:text-white'
@@ -131,64 +108,40 @@ export const LiveExecutionFeed: React.FC<LiveExecutionFeedProps> = ({
             >
               Audit ({auditLogs.length})
             </button>
-            <button
-              onClick={() => setViewMode('settings')}
-              className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${
-                viewMode === 'settings'
-                  ? 'bg-gradient-to-r from-[#F5B35C] to-[#E87459] text-[#0E0917] font-bold shadow-sm'
-                  : 'text-[#A394B8] hover:text-white'
-              }`}
-            >
-              <span>⚙️ Settings</span>
-            </button>
           </div>
         </div>
 
-        {/* Live Counters (shown when not in settings) */}
-        {viewMode !== 'settings' && (
-          <div className="grid grid-cols-3 gap-2 text-center text-xs">
-            <div className="p-1.5 rounded-xl bg-[#4EAA77]/15 border border-[#4EAA77]/35 shadow-sm">
-              <span className="text-[#8CE3B1] font-bold block">{completedCount} / {tasks.length}</span>
-              <span className="text-[9px] text-[#8CE3B1]/80 font-medium uppercase tracking-wider">Completed</span>
-            </div>
-            <div className="p-1.5 rounded-xl bg-[#F5B35C]/15 border border-[#F5B35C]/35 shadow-sm">
-              <span className="text-[#F5B35C] font-bold block">{runningCount}</span>
-              <span className="text-[9px] text-[#F5B35C]/80 font-medium uppercase tracking-wider">In Flight</span>
-            </div>
-            <div className={`p-1.5 rounded-xl border shadow-sm transition-all ${
-              waitingApprovalCount > 0
-                ? 'bg-[#E87459]/20 border-[#E87459]/50 animate-pulse text-[#FFC4B3]'
-                : 'bg-[#1D142E] border-[#362752] text-[#A394B8]'
-            }`}>
-              <span className="font-bold block">{waitingApprovalCount}</span>
-              <span className="text-[9px] font-medium uppercase tracking-wider">Sign-Offs</span>
-            </div>
+        {/* Live Counters */}
+        <div className="grid grid-cols-3 gap-2 text-center text-xs">
+          <div className="p-1.5 rounded-xl bg-[#4EAA77]/15 border border-[#4EAA77]/35 shadow-sm">
+            <span className="text-[#8CE3B1] font-bold block">{completedCount} / {tasks.length}</span>
+            <span className="text-[9px] text-[#8CE3B1]/80 font-medium uppercase tracking-wider">Completed</span>
           </div>
-        )}
+          <div className="p-1.5 rounded-xl bg-[#F5B35C]/15 border border-[#F5B35C]/35 shadow-sm">
+            <span className="text-[#F5B35C] font-bold block">{runningCount}</span>
+            <span className="text-[9px] text-[#F5B35C]/80 font-medium uppercase tracking-wider">In Flight</span>
+          </div>
+          <div className={`p-1.5 rounded-xl border shadow-sm transition-all ${
+            waitingApprovalCount > 0
+              ? 'bg-[#E87459]/20 border-[#E87459]/50 animate-pulse text-[#FFC4B3]'
+              : 'bg-[#1D142E] border-[#362752] text-[#A394B8]'
+          }`}>
+            <span className="font-bold block">{waitingApprovalCount}</span>
+            <span className="text-[9px] font-medium uppercase tracking-wider">Sign-Offs</span>
+          </div>
+        </div>
       </div>
 
       {/* Main Stream Area */}
       <div ref={scrollRef} className="flex-1 overflow-y-auto scroll-smooth">
-        {viewMode === 'settings' ? (
-          <SettingsBox
-            onSelectPreset={(presetObjective) => {
-              if (onSelectPreset) {
-                onSelectPreset(presetObjective);
-                setViewMode('story');
-              }
-            }}
-          />
-        ) : viewMode === 'story' ? (
+        {viewMode === 'story' ? (
           tasks.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-6 text-[#A394B8]">
               <Terminal className="w-8 h-8 text-[#4B3673] mb-2" />
               <p className="text-xs">No active workflow tasks.</p>
-              <button
-                onClick={() => setViewMode('settings')}
-                className="mt-3 px-3 py-1.5 rounded-lg text-xs bg-[#1D142E] hover:bg-[#251A3B] border border-[#362752] text-[#F5B35C] transition-colors"
-              >
-                Browse Presets & Settings →
-              </button>
+              <p className="text-[11px] text-[#8A79A3] mt-1">
+                Enter an objective or open Settings (☰) to plan a workflow.
+              </p>
             </div>
           ) : (
             <div className="p-4 space-y-3.5">
@@ -363,12 +316,7 @@ export const LiveExecutionFeed: React.FC<LiveExecutionFeedProps> = ({
           <span className="w-2 h-2 rounded-full bg-[#F5B35C] inline-block shadow-sm"></span>
           SSE Live Stream Active
         </span>
-        <button
-          onClick={() => setViewMode('settings')}
-          className="font-mono text-[#D0C4E0] hover:text-[#F5B35C] transition-colors"
-        >
-          ⚙️ Settings
-        </button>
+        <span className="font-mono text-[#D0C4E0]">Click node to inspect</span>
       </div>
     </div>
   );

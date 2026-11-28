@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Play,
   Pause,
@@ -9,7 +10,9 @@ import {
   FileText,
   ArrowRight,
   Compass,
-  Sliders
+  Sliders,
+  Menu,
+  X
 } from 'lucide-react';
 
 import { Workflow, Task } from './types';
@@ -17,6 +20,7 @@ import { createWorkflow, getWorkflow, controlWorkflow, approveTask, connectWorkf
 import { WorkflowGraph } from './components/WorkflowGraph';
 import { NodeInspector } from './components/NodeInspector';
 import { LiveExecutionFeed } from './components/LiveExecutionFeed';
+import { SettingsBox } from './components/SettingsBox';
 
 export const App: React.FC = () => {
   const [objective, setObjective] = useState('Onboard Maya as Backend Engineer starting Monday');
@@ -25,6 +29,7 @@ export const App: React.FC = () => {
   const [layoutMode, setLayoutMode] = useState<'split' | 'canvas-only' | 'feed-only'>('split');
   const [loading, setLoading] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   // SSE real-time event subscription
   useEffect(() => {
@@ -105,26 +110,38 @@ export const App: React.FC = () => {
     <div className="min-h-screen w-full bg-[#0E0917] text-[#FDF8F0] flex flex-col overflow-x-hidden selection:bg-[#E87459] selection:text-white">
       {/* 1. Sticky Navigation Bar */}
       <nav className="sticky top-0 z-40 border-b border-[#251A3B]/90 bg-[#120D1D]/95 backdrop-blur-md px-4 sm:px-6 py-2.5 shrink-0 flex items-center justify-between gap-3">
-        {/* Brand Logo & Eyebrow */}
-        <div
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex items-center gap-2.5 shrink-0 cursor-pointer group"
-          title="Click to scroll to top"
-        >
-          <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#E87459] via-[#F5B35C] to-white flex items-center justify-center text-[#0E0917] font-bold text-xs shadow-[0_0_12px_rgba(245,179,92,0.4)] group-hover:scale-105 transition-transform">
-            ✦
-          </div>
-          <div className="flex flex-col">
-            <span className="text-xs font-bold tracking-[0.2em] text-white uppercase font-sans group-hover:text-[#F5B35C] transition-colors">
-              ORCHESTRATOR
-            </span>
-            <span className="text-[9px] text-[#A394B8] font-mono tracking-wider">
-              AUTONOMOUS AI WORKFLOWS
-            </span>
+        {/* Left: 3-line Menu Button + Brand Logo & Title */}
+        <div className="flex items-center gap-3 shrink-0">
+          {/* Three-line hamburger menu button for Settings */}
+          <button
+            onClick={() => setIsSettingsOpen(true)}
+            className="p-2 rounded-xl bg-[#1D142E] hover:bg-[#251A3B] border border-[#362752] text-[#D0C4E0] hover:text-[#F5B35C] transition-all flex items-center justify-center shadow-sm group"
+            title="Open Platform Settings & Templates"
+          >
+            <Menu className="w-4 h-4 text-[#F5B35C] group-hover:scale-110 transition-transform" />
+          </button>
+
+          {/* Brand Logo & Title */}
+          <div
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="flex items-center gap-2.5 cursor-pointer group"
+            title="Click to scroll to top"
+          >
+            <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#E87459] via-[#F5B35C] to-white flex items-center justify-center text-[#0E0917] font-bold text-xs shadow-[0_0_12px_rgba(245,179,92,0.4)] group-hover:scale-105 transition-transform">
+              ✦
+            </div>
+            <div className="flex flex-col">
+              <span className="text-xs font-bold tracking-[0.2em] text-white uppercase font-sans group-hover:text-[#F5B35C] transition-colors">
+                ORCHESTRATOR
+              </span>
+              <span className="text-[9px] text-[#A394B8] font-mono tracking-wider">
+                AUTONOMOUS AI WORKFLOWS
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Navigation Links */}
+        {/* Center: Navigation Links */}
         <div className="hidden md:flex items-center gap-6 text-xs font-medium text-[#A394B8]">
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -138,7 +155,12 @@ export const App: React.FC = () => {
           >
             Workspace Canvas
           </button>
-          <span className="hover:text-white cursor-pointer transition-colors">Governance & HITL</span>
+          <button
+            onClick={() => setIsSettingsOpen(true)}
+            className="hover:text-white cursor-pointer transition-colors flex items-center gap-1"
+          >
+            <span>Settings</span>
+          </button>
         </div>
 
         {/* Right Status & Execution Controls */}
@@ -192,8 +214,8 @@ export const App: React.FC = () => {
         </div>
       </nav>
 
-      {/* 2. Natural Editorial Hero Header (Cleaned up, no presets row) */}
-      <header className="relative border-b border-[#251A3B] bg-gradient-to-b from-[#160F25] via-[#1D142E] to-[#120D1D] px-6 pt-9 pb-8 shrink-0 overflow-hidden">
+      {/* 2. Natural Editorial Hero Header */}
+      <header className="relative border-b border-[#251A3B] bg-gradient-to-b from-[#160F25] via-[#1D142E] to-[#120D1D] px-6 pt-10 pb-9 shrink-0 overflow-hidden">
         {/* Subtle background ambient mountain glow */}
         <div className="absolute inset-0 pointer-events-none opacity-25 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#E87459] via-[#F5B35C]/30 to-transparent blur-3xl"></div>
 
@@ -216,7 +238,7 @@ export const App: React.FC = () => {
               />
             </div>
 
-            {/* Signature "Start the journey"-style White Pill Button */}
+            {/* Signature White Pill Button */}
             <button
               onClick={() => handleCreateWorkflow()}
               disabled={loading}
@@ -238,7 +260,7 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* 3. Main Split-Screen Workspace (Full height viewport when scrolled down) */}
+      {/* 3. Main Split-Screen Workspace */}
       <main
         id="workspace-view"
         className="w-full h-[calc(100vh-53px)] min-h-[620px] flex flex-col relative shrink-0 overflow-hidden"
@@ -279,7 +301,7 @@ export const App: React.FC = () => {
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>Side Panel & Settings</span>
+                <span>Live Narrative & Audit</span>
               </button>
             </div>
 
@@ -302,7 +324,7 @@ export const App: React.FC = () => {
           </div>
         </div>
 
-        {/* View Contents: Side-by-Side Graph + Live Feed / Settings */}
+        {/* View Contents: Side-by-Side Graph + Live Feed */}
         <div className="flex-1 relative overflow-hidden bg-[#0E0917]">
           <div className="w-full h-full flex flex-row overflow-hidden">
             {/* Left Side: Directed Acyclic Graph Canvas */}
@@ -321,18 +343,18 @@ export const App: React.FC = () => {
                     </div>
                     <h3 className="text-lg font-bold text-white tracking-wide">Interactive DAG Canvas Ready</h3>
                     <p className="text-xs text-[#A394B8] max-w-md mt-1.5 leading-relaxed">
-                      Enter an objective above or choose a preset in the side panel settings to synthesize and orchestrate your autonomous agentic DAG.
+                      Enter an objective above or open Settings (☰) to select a workflow template.
                     </p>
                   </div>
                 )}
               </div>
             )}
 
-            {/* Right Side: Live Text Execution Stream & Settings Box */}
+            {/* Right Side: Live Text Execution Stream */}
             {(layoutMode === 'split' || layoutMode === 'feed-only') && (
               <div
                 className={`${
-                  layoutMode === 'split' ? 'w-[420px] xl:w-[480px]' : 'flex-1 max-w-4xl mx-auto'
+                  layoutMode === 'split' ? 'w-[400px] xl:w-[460px]' : 'flex-1 max-w-4xl mx-auto'
                 } h-full shrink-0 relative overflow-hidden`}
               >
                 <LiveExecutionFeed
@@ -343,18 +365,13 @@ export const App: React.FC = () => {
                   onApprove={handleApprove}
                   onReject={handleReject}
                   workflowStatus={workflow?.status || 'idle'}
-                  onSelectPreset={(presetObjective) => {
-                    setObjective(presetObjective);
-                    handleCreateWorkflow(presetObjective);
-                  }}
-                  initialTab={workflow ? 'story' : 'settings'}
                 />
               </div>
             )}
           </div>
         </div>
 
-        {/* Slide-Over Inspector Drawer */}
+        {/* Slide-Over Inspector Drawer for Tasks */}
         <NodeInspector
           task={selectedTask}
           onClose={() => setSelectedTask(null)}
@@ -362,6 +379,57 @@ export const App: React.FC = () => {
           onReject={handleReject}
         />
       </main>
+
+      {/* Slide-Over Settings Drawer (Triggered by 3-line hamburger menu at the top) */}
+      <AnimatePresence>
+        {isSettingsOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsSettingsOpen(false)}
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
+            />
+            <motion.div
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 220 }}
+              className="fixed left-0 top-0 bottom-0 w-full max-w-md sm:max-w-lg bg-[#160F25] border-r border-[#362752] z-50 flex flex-col shadow-2xl overflow-hidden"
+            >
+              <div className="flex items-center justify-between p-4 border-b border-[#2B1E42] bg-[#1D142E]">
+                <div className="flex items-center gap-2">
+                  <div className="p-1.5 rounded-lg bg-[#F5B35C]/15 border border-[#F5B35C]/35 text-[#F5B35C]">
+                    <Sliders className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-white">Platform Settings & Templates</h3>
+                    <p className="text-[11px] text-[#A394B8]">Configure models, governance & load scenarios</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setIsSettingsOpen(false)}
+                  className="p-1.5 rounded-lg text-[#A394B8] hover:text-white hover:bg-[#251A3B] transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-hidden">
+                <SettingsBox
+                  onSelectPreset={(presetObjective) => {
+                    setObjective(presetObjective);
+                    handleCreateWorkflow(presetObjective);
+                    setIsSettingsOpen(false);
+                  }}
+                  onCloseSettings={() => setIsSettingsOpen(false)}
+                />
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
