@@ -25,17 +25,17 @@ export const AnimatedEdge: React.FC<EdgeProps> = ({
   const isActive = (data as any)?.isActive;
   const isCompleted = (data as any)?.isCompleted;
 
-  // Twilight & Sunset Mountain Palette: Deep twilight stroke, golden sunset glow
-  let strokeColor = '#362752'; // subtle deep twilight purple
+  // Spotted Deer Palette: Deep warm espresso stroke, golden fawn flow, white spots
+  let strokeColor = '#382E25'; // subtle warm espresso
   let strokeDasharray = '5,5';
   let animationClass = '';
 
   if (isActive) {
-    strokeColor = '#F5B35C'; // warm golden mountain sunlight
+    strokeColor = '#DEB887'; // soft golden fawn light brown
     strokeDasharray = '8,4';
     animationClass = 'animate-[dash_1s_linear_infinite]';
   } else if (isCompleted) {
-    strokeColor = '#4EAA77'; // emerald mountain forest green
+    strokeColor = '#C28E52'; // rich deer fawn
     strokeDasharray = 'none';
   }
 
@@ -54,8 +54,8 @@ export const AnimatedEdge: React.FC<EdgeProps> = ({
         className={animationClass}
       />
       {isActive && (
-        /* Luminous golden-white light particle flowing along the edge */
-        <circle r="4" fill="#FFFFFF" filter="drop-shadow(0 0 6px rgba(245,179,92,0.9))">
+        /* White spotted dot moving forward along the path (like the spots on a deer) */
+        <circle r="4" fill="#FFFFFF" filter="drop-shadow(0 0 5px rgba(255,255,255,0.9))">
           <animateMotion dur="1.3s" repeatCount="indefinite" path={edgePath} />
         </circle>
       )}

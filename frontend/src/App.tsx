@@ -107,18 +107,18 @@ export const App: React.FC = () => {
   const isWorkflowWaitingApproval = workflow?.status === 'waiting_approval';
 
   return (
-    <div className="min-h-screen w-full bg-[#0E0917] text-[#FDF8F0] flex flex-col overflow-x-hidden selection:bg-[#E87459] selection:text-white">
-      {/* 1. Sticky Navigation Bar */}
-      <nav className="sticky top-0 z-40 border-b border-[#251A3B]/90 bg-[#120D1D]/95 backdrop-blur-md px-4 sm:px-6 py-2.5 shrink-0 flex items-center justify-between gap-3">
+    <div className="min-h-screen w-full bg-[#0D0C0A] text-[#FAF7F2] flex flex-col overflow-x-hidden selection:bg-[#C28E52] selection:text-white">
+      {/* 1. Sticky Navigation Bar in Spotted Deer Warm Espresso */}
+      <nav className="sticky top-0 z-40 border-b border-[#2A231C] bg-[#14110E]/95 backdrop-blur-md px-4 sm:px-6 py-2.5 shrink-0 flex items-center justify-between gap-3">
         {/* Left: 3-line Menu Button + Brand Logo & Title */}
         <div className="flex items-center gap-3 shrink-0">
           {/* Three-line hamburger menu button for Settings */}
           <button
             onClick={() => setIsSettingsOpen(true)}
-            className="p-2 rounded-xl bg-[#1D142E] hover:bg-[#251A3B] border border-[#362752] text-[#D0C4E0] hover:text-[#F5B35C] transition-all flex items-center justify-center shadow-sm group"
+            className="p-2 rounded-xl bg-[#1E1914] hover:bg-[#28211A] border border-[#382E24] text-[#DEB887] hover:text-white transition-all flex items-center justify-center shadow-sm group"
             title="Open Platform Settings & Templates"
           >
-            <Menu className="w-4 h-4 text-[#F5B35C] group-hover:scale-110 transition-transform" />
+            <Menu className="w-4 h-4 text-[#DEB887] group-hover:scale-110 transition-transform" />
           </button>
 
           {/* Brand Logo & Title */}
@@ -127,14 +127,14 @@ export const App: React.FC = () => {
             className="flex items-center gap-2.5 cursor-pointer group"
             title="Click to scroll to top"
           >
-            <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#E87459] via-[#F5B35C] to-white flex items-center justify-center text-[#0E0917] font-bold text-xs shadow-[0_0_12px_rgba(245,179,92,0.4)] group-hover:scale-105 transition-transform">
+            <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#C28E52] via-[#DEB887] to-white flex items-center justify-center text-[#0D0C0A] font-bold text-xs shadow-[0_0_12px_rgba(194,142,82,0.4)] group-hover:scale-105 transition-transform">
               ✦
             </div>
             <div className="flex flex-col">
-              <span className="text-xs font-bold tracking-[0.2em] text-white uppercase font-sans group-hover:text-[#F5B35C] transition-colors">
+              <span className="text-xs font-bold tracking-[0.2em] text-white uppercase font-sans group-hover:text-[#DEB887] transition-colors">
                 ORCHESTRATOR
               </span>
-              <span className="text-[9px] text-[#A394B8] font-mono tracking-wider">
+              <span className="text-[9px] text-[#A89B8C] font-mono tracking-wider">
                 AUTONOMOUS AI WORKFLOWS
               </span>
             </div>
@@ -142,16 +142,16 @@ export const App: React.FC = () => {
         </div>
 
         {/* Center: Navigation Links */}
-        <div className="hidden md:flex items-center gap-6 text-xs font-medium text-[#A394B8]">
+        <div className="hidden md:flex items-center gap-6 text-xs font-medium text-[#A89B8C]">
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="hover:text-[#F5B35C] transition-colors"
+            className="hover:text-[#DEB887] transition-colors"
           >
             Heading & Overview
           </button>
           <button
             onClick={() => document.getElementById('workspace-view')?.scrollIntoView({ behavior: 'smooth' })}
-            className="text-white hover:text-[#F5B35C] transition-colors"
+            className="text-white hover:text-[#DEB887] transition-colors"
           >
             Workspace Canvas
           </button>
@@ -172,15 +172,15 @@ export const App: React.FC = () => {
                 disabled={actionLoading || workflow.status === 'completed'}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-md ${
                   isWorkflowActive
-                    ? 'bg-[#E87459]/20 border border-[#E87459]/60 text-[#FFC4B3] hover:bg-[#E87459]/30'
+                    ? 'bg-[#C28E52]/20 border border-[#C28E52]/60 text-[#DEB887] hover:bg-[#C28E52]/30'
                     : isWorkflowPaused
-                    ? 'bg-white text-[#0E0917] hover:bg-[#F5B35C]'
-                    : 'bg-[#1D142E] text-[#D0C4E0] hover:bg-[#251A3B] border border-[#362752]'
+                    ? 'bg-white text-[#0D0C0A] hover:bg-[#DEB887]'
+                    : 'bg-[#1E1914] text-[#D8CEBF] hover:bg-[#28211A] border border-[#382E24]'
                 }`}
               >
                 {isWorkflowActive ? (
                   <>
-                    <Pause className="w-3 h-3 fill-[#FFC4B3] text-[#FFC4B3]" />
+                    <Pause className="w-3 h-3 fill-[#DEB887] text-[#DEB887]" />
                     <span className="hidden sm:inline">Stop</span>
                   </>
                 ) : (
@@ -191,41 +191,41 @@ export const App: React.FC = () => {
                 )}
               </button>
 
-              <div className="px-2.5 py-1 rounded-full border border-[#362752] bg-[#171026] text-[11px] font-mono font-medium flex items-center gap-1.5">
+              <div className="px-2.5 py-1 rounded-full border border-[#382E24] bg-[#181410] text-[11px] font-mono font-medium flex items-center gap-1.5">
                 <span
                   className={`w-2 h-2 rounded-full ${
                     isWorkflowActive
-                      ? 'bg-[#F5B35C] animate-ping'
+                      ? 'bg-[#DEB887] animate-ping'
                       : isWorkflowWaitingApproval
-                      ? 'bg-[#E87459] animate-pulse'
+                      ? 'bg-[#E5A044] animate-pulse'
                       : workflow.status === 'completed'
-                      ? 'bg-[#4EAA77]'
-                      : 'bg-[#A394B8]'
+                      ? 'bg-[#3F8A58]'
+                      : 'bg-[#A89B8C]'
                   }`}
                 />
-                <span className="text-[#D0C4E0] capitalize">{workflow.status.replace('_', ' ')}</span>
+                <span className="text-[#D8CEBF] capitalize">{workflow.status.replace('_', ' ')}</span>
               </div>
             </>
           ) : (
-            <div className="px-2.5 py-1 rounded-full border border-[#362752] text-[11px] font-mono text-[#A394B8]">
+            <div className="px-2.5 py-1 rounded-full border border-[#382E24] text-[11px] font-mono text-[#A89B8C]">
               Ready
             </div>
           )}
         </div>
       </nav>
 
-      {/* 2. Natural Editorial Hero Header */}
-      <header className="relative border-b border-[#251A3B] bg-gradient-to-b from-[#160F25] via-[#1D142E] to-[#120D1D] px-6 pt-10 pb-9 shrink-0 overflow-hidden">
-        {/* Subtle background ambient mountain glow */}
-        <div className="absolute inset-0 pointer-events-none opacity-25 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#E87459] via-[#F5B35C]/30 to-transparent blur-3xl"></div>
+      {/* 2. Natural Editorial Hero Header in Spotted Deer Deep Espresso Gradient */}
+      <header className="relative border-b border-[#2A231C] bg-gradient-to-b from-[#1A1612] via-[#201B15] to-[#0D0C0A] px-6 pt-10 pb-9 shrink-0 overflow-hidden">
+        {/* Subtle background ambient golden fawn glow */}
+        <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#C28E52] via-[#DEB887]/25 to-transparent blur-3xl"></div>
 
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center relative z-10">
-          {/* Pure Heading: ORCHESTRATE */}
+          {/* Pure Heading: ORCHESTRATE in Crisp White */}
           <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-white uppercase drop-shadow-md mb-6">
             ORCHESTRATE
           </h1>
 
-          {/* Objective Prompt Bar with High-Contrast White Pill Button */}
+          {/* Objective Prompt Bar with Spotted Deer White Pill Button */}
           <div className="w-full max-w-2xl flex flex-col sm:flex-row items-center gap-2.5">
             <div className="relative flex-1 w-full">
               <input
@@ -234,19 +234,19 @@ export const App: React.FC = () => {
                 onChange={(e) => setObjective(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleCreateWorkflow()}
                 placeholder="Enter your plain-English objective (e.g., 'Onboard Maya as Backend Engineer')..."
-                className="w-full px-5 py-3 rounded-full bg-[#181128]/90 border border-[#362752] focus:border-[#F5B35C] focus:ring-1 focus:ring-[#F5B35C] text-xs sm:text-sm text-white placeholder-[#8A79A3] transition-all outline-none shadow-inner"
+                className="w-full px-5 py-3 rounded-full bg-[#181410]/95 border border-[#382E24] focus:border-[#DEB887] focus:ring-1 focus:ring-[#DEB887] text-xs sm:text-sm text-white placeholder-[#8A79A3] transition-all outline-none shadow-inner"
               />
             </div>
 
-            {/* Signature White Pill Button */}
+            {/* Signature White Pill Button with Dark Text */}
             <button
               onClick={() => handleCreateWorkflow()}
               disabled={loading}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-white text-[#0E0917] hover:bg-[#F5B35C] hover:text-[#0E0917] shadow-[0_4px_15px_rgba(255,255,255,0.2)] hover:shadow-[0_4px_20px_rgba(245,179,92,0.4)] transition-all transform active:scale-95 disabled:opacity-50 shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-white text-[#0D0C0A] hover:bg-[#DEB887] hover:text-[#0D0C0A] shadow-[0_4px_15px_rgba(255,255,255,0.2)] hover:shadow-[0_4px_20px_rgba(222,184,135,0.4)] transition-all transform active:scale-95 disabled:opacity-50 shrink-0"
             >
               {loading ? (
                 <>
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#0E0917]" />
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#0D0C0A]" />
                   <span>Planning...</span>
                 </>
               ) : (
@@ -266,16 +266,16 @@ export const App: React.FC = () => {
         className="w-full h-[calc(100vh-53px)] min-h-[620px] flex flex-col relative shrink-0 overflow-hidden"
       >
         {/* Navigation / Layout Toolbar */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-2 border-b border-[#251A3B] bg-[#120D1D] z-20 shrink-0">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-2 border-b border-[#2A231C] bg-[#14110E] z-20 shrink-0">
           <div className="flex items-center gap-3">
             {/* View Mode Switcher */}
-            <div className="flex items-center bg-[#181128] p-0.5 rounded-full border border-[#362752] text-xs">
+            <div className="flex items-center bg-[#1E1914] p-0.5 rounded-full border border-[#382E24] text-xs">
               <button
                 onClick={() => setLayoutMode('split')}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full font-medium transition-all ${
                   layoutMode === 'split'
-                    ? 'bg-gradient-to-r from-[#F5B35C] to-[#E87459] text-[#0E0917] font-bold shadow-sm'
-                    : 'text-[#A394B8] hover:text-white'
+                    ? 'bg-gradient-to-r from-[#C28E52] to-[#DEB887] text-[#0D0C0A] font-bold shadow-sm'
+                    : 'text-[#A89B8C] hover:text-white'
                 }`}
               >
                 <Columns className="w-3.5 h-3.5" />
@@ -285,8 +285,8 @@ export const App: React.FC = () => {
                 onClick={() => setLayoutMode('canvas-only')}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full font-medium transition-all ${
                   layoutMode === 'canvas-only'
-                    ? 'bg-gradient-to-r from-[#F5B35C] to-[#E87459] text-[#0E0917] font-bold shadow-sm'
-                    : 'text-[#A394B8] hover:text-white'
+                    ? 'bg-gradient-to-r from-[#C28E52] to-[#DEB887] text-[#0D0C0A] font-bold shadow-sm'
+                    : 'text-[#A89B8C] hover:text-white'
                 }`}
               >
                 <GitBranch className="w-3.5 h-3.5" />
@@ -296,8 +296,8 @@ export const App: React.FC = () => {
                 onClick={() => setLayoutMode('feed-only')}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full font-medium transition-all ${
                   layoutMode === 'feed-only'
-                    ? 'bg-gradient-to-r from-[#F5B35C] to-[#E87459] text-[#0E0917] font-bold shadow-sm'
-                    : 'text-[#A394B8] hover:text-white'
+                    ? 'bg-gradient-to-r from-[#C28E52] to-[#DEB887] text-[#0D0C0A] font-bold shadow-sm'
+                    : 'text-[#A89B8C] hover:text-white'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -306,8 +306,8 @@ export const App: React.FC = () => {
             </div>
 
             {workflow && (
-              <span className="hidden md:inline-flex items-center gap-2 text-xs text-[#A394B8] font-mono">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F5B35C]"></span>
+              <span className="hidden md:inline-flex items-center gap-2 text-xs text-[#A89B8C] font-mono">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#DEB887]"></span>
                 {workflow.tasks.length} Nodes · {workflow.audit_logs.length} Events
               </span>
             )}
@@ -316,8 +316,8 @@ export const App: React.FC = () => {
           <div className="flex items-center gap-2">
             {/* Quick Notice if Sign-off Needed */}
             {isWorkflowWaitingApproval && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E87459]/20 border border-[#E87459]/60 text-[#FFC4B3] text-xs font-semibold animate-pulse shadow-md">
-                <ShieldAlert className="w-3.5 h-3.5 text-[#E87459]" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E5A044]/20 border border-[#E5A044]/60 text-[#FAD596] text-xs font-semibold animate-pulse shadow-md">
+                <ShieldAlert className="w-3.5 h-3.5 text-[#E5A044]" />
                 <span>Human sign-off required</span>
               </div>
             )}
@@ -325,7 +325,7 @@ export const App: React.FC = () => {
         </div>
 
         {/* View Contents: Side-by-Side Graph + Live Feed */}
-        <div className="flex-1 relative overflow-hidden bg-[#0E0917]">
+        <div className="flex-1 relative overflow-hidden bg-[#0D0C0A]">
           <div className="w-full h-full flex flex-row overflow-hidden">
             {/* Left Side: Directed Acyclic Graph Canvas */}
             {(layoutMode === 'split' || layoutMode === 'canvas-only') && (
@@ -337,12 +337,12 @@ export const App: React.FC = () => {
                     onSelectTask={(task) => setSelectedTask(task)}
                   />
                 ) : (
-                  <div className="h-full flex flex-col items-center justify-center p-8 text-center bg-[#0E0917]">
-                    <div className="w-16 h-16 rounded-3xl bg-[#F5B35C]/10 border border-[#F5B35C]/30 flex items-center justify-center text-[#F5B35C] mb-4 shadow-[0_0_30px_rgba(245,179,92,0.15)]">
+                  <div className="h-full flex flex-col items-center justify-center p-8 text-center bg-[#0D0C0A]">
+                    <div className="w-16 h-16 rounded-3xl bg-[#C28E52]/10 border border-[#C28E52]/30 flex items-center justify-center text-[#DEB887] mb-4 shadow-[0_0_30px_rgba(194,142,82,0.15)]">
                       <Compass className="w-8 h-8 animate-spin-slow" />
                     </div>
                     <h3 className="text-lg font-bold text-white tracking-wide">Interactive DAG Canvas Ready</h3>
-                    <p className="text-xs text-[#A394B8] max-w-md mt-1.5 leading-relaxed">
+                    <p className="text-xs text-[#A89B8C] max-w-md mt-1.5 leading-relaxed">
                       Enter an objective above or open Settings (☰) to select a workflow template.
                     </p>
                   </div>
@@ -380,7 +380,7 @@ export const App: React.FC = () => {
         />
       </main>
 
-      {/* Slide-Over Settings Drawer (Triggered by 3-line hamburger menu at the top) */}
+      {/* Slide-Over Settings Drawer in Spotted Deer Charcoal & Fawn */}
       <AnimatePresence>
         {isSettingsOpen && (
           <>
@@ -396,21 +396,21 @@ export const App: React.FC = () => {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-              className="fixed left-0 top-0 bottom-0 w-full max-w-md sm:max-w-lg bg-[#160F25] border-r border-[#362752] z-50 flex flex-col shadow-2xl overflow-hidden"
+              className="fixed left-0 top-0 bottom-0 w-full max-w-md sm:max-w-lg bg-[#181410] border-r border-[#382E24] z-50 flex flex-col shadow-2xl overflow-hidden"
             >
-              <div className="flex items-center justify-between p-4 border-b border-[#2B1E42] bg-[#1D142E]">
+              <div className="flex items-center justify-between p-4 border-b border-[#2A231C] bg-[#1E1914]">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-lg bg-[#F5B35C]/15 border border-[#F5B35C]/35 text-[#F5B35C]">
+                  <div className="p-1.5 rounded-lg bg-[#C28E52]/20 border border-[#C28E52]/40 text-[#DEB887]">
                     <Sliders className="w-4 h-4" />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white">Platform Settings & Templates</h3>
-                    <p className="text-[11px] text-[#A394B8]">Configure models, governance & load scenarios</p>
+                    <p className="text-[11px] text-[#A89B8C]">Configure models, governance & load scenarios</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setIsSettingsOpen(false)}
-                  className="p-1.5 rounded-lg text-[#A394B8] hover:text-white hover:bg-[#251A3B] transition-colors"
+                  className="p-1.5 rounded-lg text-[#A89B8C] hover:text-white hover:bg-[#28211A] transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>

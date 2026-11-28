@@ -20,8 +20,8 @@ body {
   min-height: 100%;
   margin: 0;
   padding: 0;
-  background-color: #0E0917;
-  color: #FFFFFF;
+  background-color: #0D0C0A;
+  color: #FAF7F2;
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -33,25 +33,25 @@ body {
 }
 
 ::selection {
-  background-color: #E87459;
+  background-color: #C28E52;
   color: #FFFFFF;
 }
 
-/* Custom twilight scrollbars */
+/* Spotted Deer Palette Scrollbars: Deep espresso track, fawn thumb */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #130E20;
+  background: #14120E;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2E2047;
+  background: #2E2721;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4B3673;
+  background: #C28E52;
 }

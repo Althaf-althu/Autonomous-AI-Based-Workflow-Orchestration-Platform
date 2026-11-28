@@ -7,25 +7,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        twilight: {
-          deep: "#0E0917",        // Deepest twilight night sky
-          bg: "#130E20",          // Main page background
-          surface: "#1A132C",     // Navigation & surface containers
-          card: "#221938",        // Card & component background
-          hover: "#2D204A",       // Hover state
-          border: "#352654",      // Card border
-          borderLight: "#4B3673", // Elevated border
-        },
-        sunset: {
-          gold: "#F5B35C",        // Golden mountain sunlight
-          amber: "#ECA054",       // Warm mountain peak
-          peach: "#E87459",       // Sunset coral glow
-          rose: "#D95866",        // Deep rose twilight
-          sky: "#89A6D2",         // Evening sky blue
-          lake: "#1A2640",        // Serene mountain lake
-          cream: "#FDF8F0",       // Crisp warm white text
-          muted: "#9D8FA8",       // Muted evening mist text
-          white: "#FFFFFF",       // Crisp pure white
+        deer: {
+          black: "#0D0C0A",        // Deep obsidian espresso coat
+          espresso: "#14120E",     // Background surface
+          charcoal: "#1A1713",     // Card surface
+          card: "#201B15",         // Elevated card surface
+          border: "#2E2721",       // Subtle border
+          borderLight: "#42372E",  // Highlight border
+          fawn: "#C28E52",         // Rich golden fawn light brown
+          fawnLight: "#DEB887",    // Soft light brown / tan
+          caramel: "#D4A373",      // Warm caramel
+          cream: "#FAF7F2",        // Warm white
+          white: "#FFFFFF",        // Crisp white spotted markings
+          muted: "#A89B8C",        // Muted fawn gray text
         }
       },
       fontFamily: {
