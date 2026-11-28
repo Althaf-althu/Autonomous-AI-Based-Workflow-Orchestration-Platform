@@ -1,18 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Play, Pause, RefreshCw, GitBranch, History, ShieldAlert, Sparkles, Send, CheckCircle2 } from 'lucide-react';
+import { Play, Pause, RefreshCw, GitBranch, History, ShieldAlert, Sparkles, Send, Columns, Maximize2, FileText } from 'lucide-react';
 
 import { Workflow, Task } from './types';
 import { createWorkflow, getWorkflow, controlWorkflow, approveTask, connectWorkflowSSE } from './api';
 import { WorkflowGraph } from './components/WorkflowGraph';
 import { NodeInspector } from './components/NodeInspector';
 import { AuditTimeline } from './components/AuditTimeline';
+import { LiveExecutionFeed } from './components/LiveExecutionFeed';
 
 export const App: React.FC = () => {
   const [objective, setObjective] = useState('Onboard Maya as Backend Engineer starting Monday');
   const [workflow, setWorkflow] = useState<Workflow | null>(null);
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
-  const [activeTab, setActiveTab] = useState<'graph' | 'audit'>('graph');
+  const [layoutMode, setLayoutMode] = useState<'split' | 'canvas-only' | 'feed-only'>('split');
   const [loading, setLoading] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
 
@@ -47,7 +48,7 @@ export const App: React.FC = () => {
       const created = await createWorkflow(text);
       setWorkflow(created);
       setSelectedTask(null);
-      setActiveTab('graph');
+      setLayoutMode('split');
     } catch (err: any) {
       alert(`Error creating workflow: ${err.message}`);
     } finally {
@@ -206,50 +207,61 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* Main Workspace Body: Tabs & Graph */}
+      {/* Main Workspace Body: Split Screen Canvas + Live Text Feed */}
       <main className="flex-1 flex flex-col relative overflow-hidden">
-        {/* Navigation Tabs Bar */}
+        {/* Navigation / Layout Toolbar */}
         <div className="flex items-center justify-between px-6 py-2 border-b border-slate-800/80 bg-[#0B101D] z-20 shrink-0">
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setActiveTab('graph')}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                activeTab === 'graph'
-                  ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
-              }`}
-            >
-              <GitBranch className="w-3.5 h-3.5" />
-              <span>Live Visual DAG Canvas</span>
-              {workflow && (
-                <span className="px-1.5 py-0.2 rounded font-mono text-[10px] bg-slate-800 text-slate-300">
-                  {workflow.tasks.length} Nodes
-                </span>
-              )}
-            </button>
-            <button
-              onClick={() => setActiveTab('audit')}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                activeTab === 'audit'
-                  ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
-              }`}
-            >
-              <History className="w-3.5 h-3.5" />
-              <span>Audit Timeline</span>
-              {workflow && (
-                <span className="px-1.5 py-0.2 rounded font-mono text-[10px] bg-slate-800 text-slate-300">
-                  {workflow.audit_logs.length}
-                </span>
-              )}
-            </button>
+          <div className="flex items-center gap-3">
+            {/* View Mode Switcher */}
+            <div className="flex items-center bg-slate-900/90 p-0.5 rounded-lg border border-slate-800 text-xs">
+              <button
+                onClick={() => setLayoutMode('split')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-colors ${
+                  layoutMode === 'split'
+                    ? 'bg-indigo-600 text-white font-semibold shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Columns className="w-3.5 h-3.5" />
+                <span>Split Screen (Graph + Live Text)</span>
+              </button>
+              <button
+                onClick={() => setLayoutMode('canvas-only')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-colors ${
+                  layoutMode === 'canvas-only'
+                    ? 'bg-indigo-600 text-white font-semibold shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <GitBranch className="w-3.5 h-3.5" />
+                <span>DAG Canvas Only</span>
+              </button>
+              <button
+                onClick={() => setLayoutMode('feed-only')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-colors ${
+                  layoutMode === 'feed-only'
+                    ? 'bg-indigo-600 text-white font-semibold shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Text Feed & Audit</span>
+              </button>
+            </div>
+
+            {workflow && (
+              <span className="hidden md:inline-flex items-center gap-2 text-xs text-slate-400 font-mono">
+                <span className="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                {workflow.tasks.length} Nodes · {workflow.audit_logs.length} Audit Events
+              </span>
+            )}
           </div>
 
           {/* Quick Notice if Sign-off Needed */}
           {isWorkflowWaitingApproval && (
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium animate-pulse">
               <ShieldAlert className="w-3.5 h-3.5" />
-              <span>Paused: Human sign-off required on pending card</span>
+              <span>Paused: Human sign-off required on pending step</span>
             </div>
           )}
         </div>
@@ -263,18 +275,40 @@ export const App: React.FC = () => {
               </div>
               <h3 className="text-base font-bold text-slate-200">No Active Workflow</h3>
               <p className="text-xs text-slate-400 max-w-md mt-1.5 leading-relaxed">
-                Click <strong>"Plan & Orchestrate"</strong> or select a preset scenario above to convert a plain-English objective into a live interactive Directed Acyclic Graph.
+                Click <strong>"Plan & Orchestrate"</strong> or select a preset scenario above to convert a plain-English objective into a live interactive Directed Acyclic Graph side-by-side with real-time narrative.
               </p>
             </div>
-          ) : activeTab === 'graph' ? (
-            <WorkflowGraph
-              tasks={workflow.tasks}
-              selectedTask={selectedTask}
-              onSelectTask={(task) => setSelectedTask(task)}
-            />
           ) : (
-            <div className="h-full overflow-y-auto">
-              <AuditTimeline logs={workflow.audit_logs} />
+            <div className="w-full h-full flex flex-row overflow-hidden">
+              {/* Left Side: Directed Acyclic Graph Canvas */}
+              {(layoutMode === 'split' || layoutMode === 'canvas-only') && (
+                <div className="flex-1 h-full relative overflow-hidden">
+                  <WorkflowGraph
+                    tasks={workflow.tasks}
+                    selectedTask={selectedTask}
+                    onSelectTask={(task) => setSelectedTask(task)}
+                  />
+                </div>
+              )}
+
+              {/* Right Side: Live Text Execution Stream & Narrative */}
+              {(layoutMode === 'split' || layoutMode === 'feed-only') && (
+                <div
+                  className={`${
+                    layoutMode === 'split' ? 'w-[400px] xl:w-[460px]' : 'flex-1 max-w-4xl mx-auto'
+                  } h-full shrink-0 relative overflow-hidden`}
+                >
+                  <LiveExecutionFeed
+                    tasks={workflow.tasks}
+                    auditLogs={workflow.audit_logs}
+                    selectedTask={selectedTask}
+                    onSelectTask={(task) => setSelectedTask(task)}
+                    onApprove={handleApprove}
+                    onReject={handleReject}
+                    workflowStatus={workflow.status}
+                  />
+                </div>
+              )}
             </div>
           )}
         </div>
