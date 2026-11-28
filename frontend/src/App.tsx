@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Play, Pause, RefreshCw, GitBranch, ShieldAlert, Sparkles, Send, Columns, FileText } from 'lucide-react';
+import { Play, Pause, RefreshCw, GitBranch, ShieldAlert, Sparkles, Send, Columns, FileText, ArrowRight, Compass } from 'lucide-react';
 
 import { Workflow, Task } from './types';
 import { createWorkflow, getWorkflow, controlWorkflow, approveTask, connectWorkflowSSE } from './api';
@@ -91,40 +91,50 @@ export const App: React.FC = () => {
   const isWorkflowWaitingApproval = workflow?.status === 'waiting_approval';
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#0D0C0A] text-[#FBF8F3]">
-      {/* Top Header & Objective Input (Centered, Spotted Deer Palette) */}
-      <header className="border-b border-[#2B251F] bg-[#161411]/95 backdrop-blur-md px-6 py-4 z-30 shrink-0">
-        {/* Centered Title & Brand */}
-        <div className="relative flex flex-col items-center text-center justify-center mb-3">
-          <div className="flex items-center justify-center gap-2 mb-1">
-            <div className="p-1.5 rounded-lg bg-[#C28E52]/20 border border-[#C28E52]/35 text-[#DEB887]">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <h1 className="text-lg font-bold text-[#FBF8F3] tracking-wide">
-              Autonomous Workflow Orchestrator
-            </h1>
+    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#0E0917] text-[#FDF8F0]">
+      {/* 1. Sleek Notosan Top Navigation Bar */}
+      <nav className="border-b border-[#251A3B]/80 bg-[#120D1D]/90 backdrop-blur-md px-6 py-3.5 z-30 shrink-0 flex items-center justify-between">
+        {/* Brand Logo & Japanese Kanji Eyebrow */}
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#E87459] via-[#F5B35C] to-white flex items-center justify-center text-[#0E0917] font-bold shadow-[0_0_15px_rgba(245,179,92,0.4)]">
+            ✦
           </div>
-          <p className="text-xs text-[#A89B8C]">
-            Agentic DAG Planning · Live n8n Graph · HITL Governance
-          </p>
+          <div className="flex flex-col">
+            <span className="text-xs font-bold tracking-[0.25em] text-white uppercase font-sans">
+              NOTOSAN ORCHESTRATOR
+            </span>
+            <span className="text-[10px] text-[#A394B8] font-mono tracking-wider">
+              能登山 · AGENTIC DAG ENGINE
+            </span>
+          </div>
+        </div>
 
-          {/* Start / Stop Toggle Button & Status Pill in the top-right */}
-          {workflow && (
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-2.5">
+        {/* Center Minimalist Links */}
+        <div className="hidden md:flex items-center gap-8 text-xs font-medium text-[#A394B8]">
+          <span className="text-white hover:text-[#F5B35C] cursor-pointer transition-colors">Workspace Canvas</span>
+          <span className="hover:text-white cursor-pointer transition-colors">Live Narrative</span>
+          <span className="hover:text-white cursor-pointer transition-colors">Governance & HITL</span>
+          <span className="hover:text-white cursor-pointer transition-colors">Architecture</span>
+        </div>
+
+        {/* Right Status / Control Actions */}
+        <div className="flex items-center gap-3">
+          {workflow ? (
+            <>
               <button
                 onClick={handleToggleExecution}
                 disabled={actionLoading || workflow.status === 'completed'}
-                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-md ${
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all shadow-md ${
                   isWorkflowActive
-                    ? 'bg-[#E5A044]/20 border border-[#E5A044]/50 text-[#FAD596] hover:bg-[#E5A044]/30'
+                    ? 'bg-[#E87459]/20 border border-[#E87459]/60 text-[#FFC4B3] hover:bg-[#E87459]/30'
                     : isWorkflowPaused
-                    ? 'bg-gradient-to-r from-[#C28E52] to-[#DEB887] text-[#0D0C0A] hover:brightness-105'
-                    : 'bg-[#241F1A] text-[#D8CEBF] hover:bg-[#2F2923] border border-[#3D342B]'
+                    ? 'bg-white text-[#0E0917] hover:bg-[#F5B35C]'
+                    : 'bg-[#1D142E] text-[#D0C4E0] hover:bg-[#251A3B] border border-[#362752]'
                 }`}
               >
                 {isWorkflowActive ? (
                   <>
-                    <Pause className="w-3.5 h-3.5 fill-[#FAD596] text-[#FAD596]" />
+                    <Pause className="w-3.5 h-3.5 fill-[#FFC4B3] text-[#FFC4B3]" />
                     <span>Stop Workflow</span>
                   </>
                 ) : (
@@ -135,96 +145,136 @@ export const App: React.FC = () => {
                 )}
               </button>
 
-              <div className="px-2.5 py-1.5 rounded-xl border border-[#332C25] bg-[#1E1B17] text-xs font-mono font-medium flex items-center gap-2">
+              <div className="px-3 py-1.5 rounded-full border border-[#362752] bg-[#171026] text-xs font-mono font-medium flex items-center gap-2">
                 <span
                   className={`w-2 h-2 rounded-full ${
                     isWorkflowActive
-                      ? 'bg-[#DEB887] animate-ping'
+                      ? 'bg-[#F5B35C] animate-ping'
                       : isWorkflowWaitingApproval
-                      ? 'bg-[#E5A044] animate-pulse'
+                      ? 'bg-[#E87459] animate-pulse'
                       : workflow.status === 'completed'
-                      ? 'bg-[#3F8A58]'
-                      : 'bg-[#A89B8C]'
+                      ? 'bg-[#4EAA77]'
+                      : 'bg-[#A394B8]'
                   }`}
                 />
-                <span className="text-[#D8CEBF] capitalize">{workflow.status.replace('_', ' ')}</span>
+                <span className="text-[#D0C4E0] capitalize">{workflow.status.replace('_', ' ')}</span>
               </div>
+            </>
+          ) : (
+            <div className="px-3 py-1.5 rounded-full border border-[#362752] text-[11px] font-mono text-[#A394B8]">
+              Ready for Objective
             </div>
           )}
         </div>
+      </nav>
 
-        {/* Objective Prompt Bar */}
-        <div className="max-w-4xl mx-auto flex items-center gap-2">
-          <div className="relative flex-1">
-            <input
-              type="text"
-              value={objective}
-              onChange={(e) => setObjective(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleCreateWorkflow()}
-              placeholder="Enter high-level plain-English objective (e.g., 'Onboard Maya as Backend Engineer')..."
-              className="w-full px-4 py-2.5 rounded-xl bg-[#1C1814] border border-[#332C25] focus:border-[#C28E52] focus:ring-1 focus:ring-[#C28E52] text-xs text-[#FBF8F3] placeholder-[#7D7062] transition-all outline-none"
-            />
+      {/* 2. Editorial Hero Section (Inspired by Notosan / Pinterest reference) */}
+      <header className="relative border-b border-[#251A3B] bg-gradient-to-b from-[#160F25] via-[#1D142E] to-[#120D1D] px-6 pt-7 pb-6 z-20 shrink-0 overflow-hidden">
+        {/* Subtle background ambient mountain glow */}
+        <div className="absolute inset-0 pointer-events-none opacity-25 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#E87459] via-[#F5B35C]/30 to-transparent blur-3xl"></div>
+
+        <div className="max-w-5xl mx-auto flex flex-col items-center text-center relative z-10">
+          {/* Eyebrow Pill */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#251A3B]/80 border border-[#4B3673]/60 text-[#F5B35C] text-[11px] font-semibold tracking-widest uppercase mb-3 shadow-sm backdrop-blur-md">
+            <span>山 JOURNEY TO AUTONOMOUS FRONTIERS</span>
+            <span className="w-1 h-1 rounded-full bg-[#E87459]"></span>
+            <span>NEXT-GEN WORKFLOW SYNTHESIS</span>
           </div>
-          <button
-            onClick={() => handleCreateWorkflow()}
-            disabled={loading}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-[#C28E52] to-[#DEB887] text-[#0D0C0A] shadow-lg shadow-[#C28E52]/20 hover:brightness-105 transition-all disabled:opacity-50"
-          >
-            {loading ? <RefreshCw className="w-4 h-4 animate-spin text-[#0D0C0A]" /> : <Send className="w-4 h-4 text-[#0D0C0A]" />}
-            <span>Plan & Orchestrate</span>
-          </button>
-        </div>
 
-        {/* Quick Presets */}
-        <div className="max-w-4xl mx-auto mt-2.5 flex items-center justify-center gap-2 text-xs text-[#A89B8C]">
-          <span className="text-[11px] font-medium text-[#A89B8C]">Preset Scenarios:</span>
-          <button
-            onClick={() => {
-              const text = 'Onboard Maya as Backend Engineer starting Monday';
-              setObjective(text);
-              handleCreateWorkflow(text);
-            }}
-            className="px-2.5 py-1 rounded-lg bg-[#221D18] hover:bg-[#2B251F] border border-[#332C25] text-[#D8CEBF] text-[11px] transition-colors"
-          >
-            🦌 Employee Onboarding (HITL Laptop Order + Slack Retry)
-          </button>
-          <button
-            onClick={() => {
-              const text = 'Provision production environment and deploy backend API';
-              setObjective(text);
-              handleCreateWorkflow(text);
-            }}
-            className="px-2.5 py-1 rounded-lg bg-[#221D18] hover:bg-[#2B251F] border border-[#332C25] text-[#D8CEBF] text-[11px] transition-colors"
-          >
-            🚀 Cloud Infrastructure & Deployment
-          </button>
+          {/* Giant Editorial Serif Heading (matching the pin's "VISITE" typography) */}
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl tracking-tight text-white uppercase drop-shadow-md mb-2">
+            ORCHESTRATE
+          </h1>
+
+          {/* Subtitle */}
+          <p className="text-xs sm:text-sm text-[#D0C4E0] max-w-xl font-normal leading-relaxed mb-5">
+            Agentic DAG decomposition, real-time visual graph synthesis, and consequential human-in-the-loop governance.
+          </p>
+
+          {/* Objective Prompt Bar with Notosan High-Contrast White Pill Button */}
+          <div className="w-full max-w-3xl flex flex-col sm:flex-row items-center gap-2.5">
+            <div className="relative flex-1 w-full">
+              <input
+                type="text"
+                value={objective}
+                onChange={(e) => setObjective(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleCreateWorkflow()}
+                placeholder="Enter your plain-English objective (e.g., 'Onboard Maya as Backend Engineer starting Monday')..."
+                className="w-full px-5 py-3 rounded-full bg-[#181128]/90 border border-[#362752] focus:border-[#F5B35C] focus:ring-1 focus:ring-[#F5B35C] text-xs sm:text-sm text-white placeholder-[#8A79A3] transition-all outline-none shadow-inner"
+              />
+            </div>
+
+            {/* Signature "Start the journey"-style White Pill Button */}
+            <button
+              onClick={() => handleCreateWorkflow()}
+              disabled={loading}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-white text-[#0E0917] hover:bg-[#F5B35C] hover:text-[#0E0917] shadow-[0_4px_20px_rgba(255,255,255,0.2)] hover:shadow-[0_4px_25px_rgba(245,179,92,0.4)] transition-all transform active:scale-95 disabled:opacity-50 shrink-0"
+            >
+              {loading ? (
+                <>
+                  <RefreshCw className="w-4 h-4 animate-spin text-[#0E0917]" />
+                  <span>Planning DAG...</span>
+                </>
+              ) : (
+                <>
+                  <span>Plan & Orchestrate</span>
+                  <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                </>
+              )}
+            </button>
+          </div>
+
+          {/* Preset Scenarios */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+            <span className="text-[11px] font-medium text-[#A394B8]">Presets:</span>
+            <button
+              onClick={() => {
+                const text = 'Onboard Maya as Backend Engineer starting Monday';
+                setObjective(text);
+                handleCreateWorkflow(text);
+              }}
+              className="px-3 py-1 rounded-full bg-[#1D142E] hover:bg-[#251A3B] border border-[#362752] text-[#D0C4E0] text-[11px] transition-colors flex items-center gap-1.5"
+            >
+              <span>✦ Employee Onboarding (HITL Laptop + Slack)</span>
+            </button>
+            <button
+              onClick={() => {
+                const text = 'Provision production environment and deploy backend API';
+                setObjective(text);
+                handleCreateWorkflow(text);
+              }}
+              className="px-3 py-1 rounded-full bg-[#1D142E] hover:bg-[#251A3B] border border-[#362752] text-[#D0C4E0] text-[11px] transition-colors flex items-center gap-1.5"
+            >
+              <span>🚀 Cloud Infrastructure & Deployment</span>
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Main Workspace Body: Split Screen Canvas + Live Text Feed */}
+      {/* 3. Main Split-Screen Workspace: Directed Acyclic Graph Canvas + Live Text Feed */}
       <main className="flex-1 flex flex-col relative overflow-hidden">
         {/* Navigation / Layout Toolbar */}
-        <div className="flex items-center justify-between px-6 py-2 border-b border-[#2B251F] bg-[#12100E] z-20 shrink-0">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between px-6 py-2.5 border-b border-[#251A3B] bg-[#120D1D] z-20 shrink-0">
+          <div className="flex items-center gap-4">
             {/* View Mode Switcher */}
-            <div className="flex items-center bg-[#1B1713] p-0.5 rounded-lg border border-[#332C25] text-xs">
+            <div className="flex items-center bg-[#181128] p-0.5 rounded-full border border-[#362752] text-xs">
               <button
                 onClick={() => setLayoutMode('split')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition-all ${
                   layoutMode === 'split'
-                    ? 'bg-[#C28E52] text-[#0D0C0A] font-bold shadow-sm'
-                    : 'text-[#A89B8C] hover:text-[#FBF8F3]'
+                    ? 'bg-gradient-to-r from-[#F5B35C] to-[#E87459] text-[#0E0917] font-bold shadow-sm'
+                    : 'text-[#A394B8] hover:text-white'
                 }`}
               >
                 <Columns className="w-3.5 h-3.5" />
-                <span>Split Screen (Graph + Live Text)</span>
+                <span>Split Screen (Graph + Narrative)</span>
               </button>
               <button
                 onClick={() => setLayoutMode('canvas-only')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition-all ${
                   layoutMode === 'canvas-only'
-                    ? 'bg-[#C28E52] text-[#0D0C0A] font-bold shadow-sm'
-                    : 'text-[#A89B8C] hover:text-[#FBF8F3]'
+                    ? 'bg-gradient-to-r from-[#F5B35C] to-[#E87459] text-[#0E0917] font-bold shadow-sm'
+                    : 'text-[#A394B8] hover:text-white'
                 }`}
               >
                 <GitBranch className="w-3.5 h-3.5" />
@@ -232,20 +282,20 @@ export const App: React.FC = () => {
               </button>
               <button
                 onClick={() => setLayoutMode('feed-only')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition-all ${
                   layoutMode === 'feed-only'
-                    ? 'bg-[#C28E52] text-[#0D0C0A] font-bold shadow-sm'
-                    : 'text-[#A89B8C] hover:text-[#FBF8F3]'
+                    ? 'bg-gradient-to-r from-[#F5B35C] to-[#E87459] text-[#0E0917] font-bold shadow-sm'
+                    : 'text-[#A394B8] hover:text-white'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>Text Feed & Audit</span>
+                <span>Narrative Feed & Audit</span>
               </button>
             </div>
 
             {workflow && (
-              <span className="hidden md:inline-flex items-center gap-2 text-xs text-[#A89B8C] font-mono">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C28E52]"></span>
+              <span className="hidden md:inline-flex items-center gap-2 text-xs text-[#A394B8] font-mono">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#F5B35C]"></span>
                 {workflow.tasks.length} Nodes · {workflow.audit_logs.length} Audit Events
               </span>
             )}
@@ -253,23 +303,23 @@ export const App: React.FC = () => {
 
           {/* Quick Notice if Sign-off Needed */}
           {isWorkflowWaitingApproval && (
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#E5A044]/15 border border-[#E5A044]/40 text-[#FAD596] text-xs font-semibold animate-pulse">
-              <ShieldAlert className="w-3.5 h-3.5 text-[#E5A044]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E87459]/20 border border-[#E87459]/60 text-[#FFC4B3] text-xs font-semibold animate-pulse shadow-md">
+              <ShieldAlert className="w-3.5 h-3.5 text-[#E87459]" />
               <span>Paused: Human sign-off required on pending step</span>
             </div>
           )}
         </div>
 
-        {/* View Contents */}
-        <div className="flex-1 relative overflow-hidden bg-[#0D0C0A]">
+        {/* View Contents: Side-by-Side Graph + Live Feed */}
+        <div className="flex-1 relative overflow-hidden bg-[#0E0917]">
           {!workflow ? (
             <div className="h-full flex flex-col items-center justify-center p-8 text-center">
-              <div className="w-16 h-16 rounded-2xl bg-[#C28E52]/10 border border-[#C28E52]/25 flex items-center justify-center text-[#DEB887] mb-4 shadow-xl">
-                <GitBranch className="w-8 h-8" />
+              <div className="w-16 h-16 rounded-3xl bg-[#F5B35C]/10 border border-[#F5B35C]/30 flex items-center justify-center text-[#F5B35C] mb-4 shadow-[0_0_30px_rgba(245,179,92,0.15)]">
+                <Compass className="w-8 h-8 animate-spin-slow" />
               </div>
-              <h3 className="text-base font-bold text-[#FBF8F3]">No Active Workflow</h3>
-              <p className="text-xs text-[#A89B8C] max-w-md mt-1.5 leading-relaxed">
-                Click <strong>"Plan & Orchestrate"</strong> or select a preset scenario above to convert a plain-English objective into a live interactive Directed Acyclic Graph side-by-side with real-time narrative.
+              <h3 className="text-lg font-bold text-white tracking-wide">No Active Workflow</h3>
+              <p className="text-xs text-[#A394B8] max-w-md mt-1.5 leading-relaxed">
+                Click <strong>"Plan & Orchestrate"</strong> or select a preset scenario above to convert a plain-English objective into a live interactive Directed Acyclic Graph side-by-side with real-time text narrative.
               </p>
             </div>
           ) : (

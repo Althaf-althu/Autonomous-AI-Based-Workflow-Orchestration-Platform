@@ -58,7 +58,7 @@ function getLayoutedElements(tasks: Task[], selectedTask: Task | null, onSelect:
         source: depId,
         target: task.id,
         type: 'animatedEdge',
-        markerEnd: { type: MarkerType.ArrowClosed, color: isUpstreamCompleted ? '#C28E52' : '#4D4238' },
+        markerEnd: { type: MarkerType.ArrowClosed, color: isUpstreamCompleted ? '#4EAA77' : '#523B7D' },
         data: {
           isActive: isUpstreamRunning || task.status === 'running',
           isCompleted: isUpstreamCompleted && task.status === 'completed',
@@ -99,7 +99,7 @@ export const WorkflowGraph: React.FC<WorkflowGraphProps> = ({
   }, [tasks, selectedTask, onSelectTask]);
 
   return (
-    <div className="w-full h-full relative bg-[#0D0C0A]">
+    <div className="w-full h-full relative bg-[#0E0917]">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -111,20 +111,20 @@ export const WorkflowGraph: React.FC<WorkflowGraphProps> = ({
         maxZoom={1.5}
         proOptions={{ hideAttribution: true }}
       >
-        {/* Spotted deer spotted pattern across deep dark canvas */}
-        <Background variant={BackgroundVariant.Dots} gap={26} size={1.6} color="rgba(222, 184, 135, 0.22)" />
-        <Controls className="!bg-[#171513] !border-[#332C25] !text-[#DEB887] fill-[#DEB887]" />
+        {/* Subtle sunset starlight dots across deep twilight canvas */}
+        <Background variant={BackgroundVariant.Dots} gap={28} size={1.5} color="rgba(245, 179, 92, 0.16)" />
+        <Controls className="!bg-[#1B132C] !border-[#362752] !text-[#F5B35C] fill-[#F5B35C]" />
         <MiniMap
           nodeColor={(n: any) => {
             const status = n.data?.task?.status;
-            if (status === 'completed') return '#C28E52';
-            if (status === 'running') return '#DEB887';
-            if (status === 'waiting_approval') return '#E5A044';
-            if (status === 'failed') return '#C85547';
-            return '#332C25';
+            if (status === 'completed') return '#4EAA77';
+            if (status === 'running') return '#F5B35C';
+            if (status === 'waiting_approval') return '#E87459';
+            if (status === 'failed') return '#D8585C';
+            return '#362752';
           }}
-          className="!bg-[#171513] !border-[#332C25] !rounded-lg"
-          maskColor="rgba(13, 12, 10, 0.75)"
+          className="!bg-[#150F22] !border-[#362752] !rounded-xl"
+          maskColor="rgba(14, 9, 23, 0.8)"
         />
       </ReactFlow>
     </div>

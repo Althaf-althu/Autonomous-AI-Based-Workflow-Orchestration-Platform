@@ -7,24 +7,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        deer: {
-          bg: "#0D0C0A",          // Deep obsidian black
-          surface: "#171513",     // Warm charcoal surface
-          card: "#1F1B17",        // Warm espresso card
-          hover: "#2A241F",       // Hover state
-          border: "#332C25",      // Subtle fawn-charcoal border
-          borderLight: "#4D4238", // Lighter border
-          fawn: "#C28E52",        // Golden fawn / light brown accent
-          fawnHover: "#D4A066",   // Hover fawn
-          tan: "#DEB887",         // Light honey tan
-          cream: "#FBF8F3",       // Warm white / ivory
-          muted: "#A89B8C",       // Muted fawn-grey text
-          white: "#FFFFFF",       // Crisp white spotted accent
+        twilight: {
+          deep: "#0E0917",        // Deepest twilight night sky
+          bg: "#130E20",          // Main page background
+          surface: "#1A132C",     // Navigation & surface containers
+          card: "#221938",        // Card & component background
+          hover: "#2D204A",       // Hover state
+          border: "#352654",      // Card border
+          borderLight: "#4B3673", // Elevated border
+        },
+        sunset: {
+          gold: "#F5B35C",        // Golden mountain sunlight
+          amber: "#ECA054",       // Warm mountain peak
+          peach: "#E87459",       // Sunset coral glow
+          rose: "#D95866",        // Deep rose twilight
+          sky: "#89A6D2",         // Evening sky blue
+          lake: "#1A2640",        // Serene mountain lake
+          cream: "#FDF8F0",       // Crisp warm white text
+          muted: "#9D8FA8",       // Muted evening mist text
+          white: "#FFFFFF",       // Crisp pure white
         }
       },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
+        display: ['Playfair Display', 'serif'],
+        cinzel: ['Cinzel', 'serif'],
       }
     },
   },

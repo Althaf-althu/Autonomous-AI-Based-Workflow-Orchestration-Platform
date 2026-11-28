@@ -17,30 +17,30 @@ html, body, #root {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #0D0C0A;
-  color: #FBF8F3;
+  background-color: #0E0917;
+  color: #FFFFFF;
 }
 
 ::selection {
-  background-color: #C28E52;
-  color: #0D0C0A;
+  background-color: #E87459;
+  color: #FFFFFF;
 }
 
-/* Custom deer-toned scrollbars */
+/* Custom twilight scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #171513;
+  background: #130E20;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #332C25;
+  background: #2E2047;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4D4238;
+  background: #4B3673;
 }

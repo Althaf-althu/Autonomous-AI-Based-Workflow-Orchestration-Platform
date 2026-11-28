@@ -75,19 +75,19 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
         transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-        className="fixed right-0 top-0 bottom-0 w-full max-w-lg bg-[#171513] border-l border-[#332C25] z-50 flex flex-col shadow-2xl overflow-hidden"
+        className="fixed right-0 top-0 bottom-0 w-full max-w-lg bg-[#171026] border-l border-[#362752] z-50 flex flex-col shadow-2xl overflow-hidden"
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-[#2B251F] bg-[#1E1B17]">
+        <div className="flex items-center justify-between p-5 border-b border-[#2B1E42] bg-[#1D142E]">
           <div>
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#DEB887]">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#F5B35C]">
               Task Details · {task.id}
             </span>
-            <h3 className="text-lg font-bold text-[#FBF8F3] mt-0.5">{task.title}</h3>
+            <h3 className="text-lg font-bold text-white mt-0.5">{task.title}</h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#A89B8C] hover:text-[#FFFFFF] hover:bg-[#2A241F] transition-colors"
+            className="p-1.5 rounded-lg text-[#A394B8] hover:text-white hover:bg-[#251A3B] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -97,12 +97,12 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
         <div className="flex-1 overflow-y-auto p-5 space-y-6">
           {/* Status & HITL Alert */}
           {task.status === 'waiting_approval' && (
-            <div className="p-4 rounded-xl bg-[#E5A044]/15 border border-[#E5A044]/40 text-[#FAD596]">
+            <div className="p-4 rounded-xl bg-[#E87459]/20 border border-[#E87459]/50 text-[#FFC4B3] shadow-lg">
               <div className="flex items-start gap-3">
-                <ShieldAlert className="w-5 h-5 text-[#E5A044] shrink-0 mt-0.5" />
+                <ShieldAlert className="w-5 h-5 text-[#E87459] shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-semibold text-[#FFFFFF]">Human Approval Required</h4>
-                  <p className="text-xs text-[#FAD596]/90 mt-1 leading-relaxed">
+                  <h4 className="text-sm font-semibold text-white">Human Approval Required</h4>
+                  <p className="text-xs text-[#FFC4B3]/90 mt-1 leading-relaxed">
                     This step has financial or organizational consequence. Execution is safely paused until you sign off, modify parameters, or decline.
                   </p>
                 </div>
@@ -112,37 +112,37 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
 
           {/* Description */}
           <div>
-            <label className="text-xs font-semibold text-[#A89B8C] uppercase tracking-wider">Description</label>
-            <p className="text-sm text-[#D8CEBF] mt-1">{task.description || 'No description provided.'}</p>
+            <label className="text-xs font-semibold text-[#A394B8] uppercase tracking-wider">Description</label>
+            <p className="text-sm text-[#D0C4E0] mt-1">{task.description || 'No description provided.'}</p>
           </div>
 
           {/* Meta Information Grid */}
           <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-lg bg-[#1F1B17] border border-[#2E2721]">
-              <span className="text-[#A89B8C] block mb-1">Tool Executor</span>
-              <span className="font-mono text-[#DEB887] font-medium">{task.tool_name}</span>
+            <div className="p-3 rounded-xl bg-[#1D142E] border border-[#2B1E42]">
+              <span className="text-[#A394B8] block mb-1">Tool Executor</span>
+              <span className="font-mono text-[#F5B35C] font-semibold">{task.tool_name}</span>
             </div>
-            <div className="p-3 rounded-lg bg-[#1F1B17] border border-[#2E2721]">
-              <span className="text-[#A89B8C] block mb-1">Current State</span>
-              <span className="font-semibold capitalize text-[#FBF8F3]">{task.status.replace('_', ' ')}</span>
+            <div className="p-3 rounded-xl bg-[#1D142E] border border-[#2B1E42]">
+              <span className="text-[#A394B8] block mb-1">Current State</span>
+              <span className="font-semibold capitalize text-white">{task.status.replace('_', ' ')}</span>
             </div>
           </div>
 
           {/* Upstream Dependencies */}
           <div>
-            <label className="text-xs font-semibold text-[#A89B8C] uppercase tracking-wider">
+            <label className="text-xs font-semibold text-[#A394B8] uppercase tracking-wider">
               Prerequisite Tasks ({task.depends_on.length})
             </label>
             <div className="mt-2 flex flex-wrap gap-2">
               {task.depends_on.length === 0 ? (
-                <span className="text-xs text-[#A89B8C] italic">None (Independent root task)</span>
+                <span className="text-xs text-[#A394B8] italic">None (Independent root task)</span>
               ) : (
                 task.depends_on.map((dep) => (
                   <span
                     key={dep}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono bg-[#241F1A] text-[#DEB887] border border-[#3D342B]"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono bg-[#251A3B] text-[#F5B35C] border border-[#362752]"
                   >
-                    <CornerDownRight className="w-3 h-3 text-[#A89B8C]" />
+                    <CornerDownRight className="w-3 h-3 text-[#A394B8]" />
                     {dep}
                   </span>
                 ))
@@ -150,80 +150,89 @@ export const NodeInspector: React.FC<NodeInspectorProps> = ({
             </div>
           </div>
 
-          {/* Input Payload & Editor */}
+          {/* Execution Output or Error */}
+          {task.summary && (
+            <div>
+              <label className="text-xs font-semibold text-[#8CE3B1] uppercase tracking-wider">
+                Execution Output Summary
+              </label>
+              <div className="mt-1.5 p-3 rounded-xl bg-[#4EAA77]/15 border border-[#4EAA77]/35 text-xs text-[#8CE3B1] leading-relaxed">
+                ✓ {task.summary}
+              </div>
+            </div>
+          )}
+
+          {task.error_message && (
+            <div>
+              <label className="text-xs font-semibold text-[#FFB3B6] uppercase tracking-wider">
+                Error Message
+              </label>
+              <div className="mt-1.5 p-3 rounded-xl bg-[#D8585C]/15 border border-[#D8585C]/35 text-xs text-[#FFB3B6] font-mono leading-relaxed">
+                {task.error_message}
+              </div>
+            </div>
+          )}
+
+          {/* Tool Input Payload */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-semibold text-[#A89B8C] uppercase tracking-wider">Input Payload</label>
-              {task.status === 'waiting_approval' && (
+              <label className="text-xs font-semibold text-[#A394B8] uppercase tracking-wider">
+                Task Input Payload (JSON)
+              </label>
+              {task.status === 'waiting_approval' && !isEditing && (
                 <button
-                  onClick={() => setIsEditing(!isEditing)}
-                  className="inline-flex items-center gap-1 text-xs text-[#DEB887] hover:text-[#FFFFFF]"
+                  onClick={() => setIsEditing(true)}
+                  className="inline-flex items-center gap-1 text-xs text-[#F5B35C] hover:underline"
                 >
-                  <Edit3 className="w-3.5 h-3.5" />
-                  {isEditing ? 'Cancel Editing' : 'Edit Payload'}
+                  <Edit3 className="w-3.5 h-3.5" /> Edit parameters
                 </button>
               )}
             </div>
 
             {isEditing ? (
-              <div>
+              <div className="space-y-2">
                 <textarea
                   value={payloadText}
-                  onChange={(e) => {
-                    setPayloadText(e.target.value);
-                    setJsonError(null);
-                  }}
-                  rows={6}
-                  className="w-full p-3 font-mono text-xs bg-[#0D0C0A] border border-[#C28E52] rounded-lg text-[#FBF8F3] focus:outline-none focus:ring-1 focus:ring-[#DEB887]"
+                  onChange={(e) => setPayloadText(e.target.value)}
+                  rows={8}
+                  className="w-full p-3 rounded-xl bg-[#0E0917] border border-[#F5B35C]/60 text-xs font-mono text-[#FDF8F0] focus:ring-1 focus:ring-[#F5B35C] outline-none"
                 />
-                {jsonError && <p className="text-xs text-[#F29B91] mt-1">{jsonError}</p>}
+                {jsonError && (
+                  <p className="text-xs text-[#FFB3B6]">{jsonError}</p>
+                )}
+                <button
+                  onClick={() => setIsEditing(false)}
+                  className="text-xs text-[#A394B8] hover:text-white"
+                >
+                  Cancel Edit
+                </button>
               </div>
             ) : (
-              <pre className="p-3 bg-[#0D0C0A] border border-[#2B251F] rounded-lg font-mono text-xs text-[#D8CEBF] overflow-x-auto max-h-48">
+              <pre className="p-3 rounded-xl bg-[#0E0917] border border-[#2B1E42] text-xs font-mono text-[#D0C4E0] overflow-x-auto max-h-48">
                 {JSON.stringify(task.input_payload || {}, null, 2)}
               </pre>
             )}
           </div>
-
-          {/* Output Payload (if completed) */}
-          {task.status === 'completed' && (
-            <div>
-              <label className="text-xs font-semibold text-[#A89B8C] uppercase tracking-wider">Output Result</label>
-              <pre className="mt-2 p-3 bg-[#3F8A58]/10 border border-[#3F8A58]/30 rounded-lg font-mono text-xs text-[#8CD19D] overflow-x-auto max-h-52">
-                {JSON.stringify(task.output_payload || {}, null, 2)}
-              </pre>
-            </div>
-          )}
-
-          {/* Errors / Retries (if any) */}
-          {task.error_message && (
-            <div className="p-3 bg-[#C85547]/15 border border-[#C85547]/40 rounded-lg">
-              <label className="text-xs font-semibold text-[#F29B91] uppercase tracking-wider block mb-1">
-                Execution Error (Retry {task.retry_count}/{task.max_retries})
-              </label>
-              <p className="font-mono text-xs text-[#F29B91]">{task.error_message}</p>
-            </div>
-          )}
         </div>
 
-        {/* Footer Actions (HITL sign-off buttons) */}
+        {/* Footer Actions (HITL Approval Buttons) */}
         {task.status === 'waiting_approval' && (
-          <div className="p-4 border-t border-[#2B251F] bg-[#1E1B17] flex items-center justify-end gap-3">
+          <div className="p-4 border-t border-[#2B1E42] bg-[#1D142E] flex items-center justify-end gap-3">
             <button
               onClick={handleReject}
               disabled={submitting}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#C85547]/20 text-[#F29B91] border border-[#C85547]/40 hover:bg-[#C85547]/30 disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#D8585C]/20 text-[#FFB3B6] border border-[#D8585C]/40 hover:bg-[#D8585C]/30 disabled:opacity-50 transition-colors"
             >
-              <Ban className="w-3.5 h-3.5" />
-              Reject & Cancel
+              <Ban className="w-4 h-4" />
+              <span>Reject Task</span>
             </button>
             <button
               onClick={handleApprove}
               disabled={submitting}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-[#C28E52] to-[#DEB887] text-[#0D0C0A] shadow-lg hover:brightness-105 disabled:opacity-50 transition-all"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold bg-white text-[#0E0917] hover:bg-[#F5B35C] hover:text-[#0E0917] shadow-lg disabled:opacity-50 transition-all"
             >
-              <Check className="w-3.5 h-3.5" />
-              {isEditing ? 'Save & Approve' : 'Sign Off & Approve'}
+              <Check className="w-4 h-4" />
+              <span>Approve & Continue</span>
             </button>
           </div>
         )}
