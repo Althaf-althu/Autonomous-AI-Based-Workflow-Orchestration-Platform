@@ -8,7 +8,8 @@ import {
   Columns,
   FileText,
   ArrowRight,
-  Compass
+  Compass,
+  Sliders
 } from 'lucide-react';
 
 import { Workflow, Task } from './types';
@@ -104,7 +105,7 @@ export const App: React.FC = () => {
     <div className="min-h-screen w-full bg-[#0E0917] text-[#FDF8F0] flex flex-col overflow-x-hidden selection:bg-[#E87459] selection:text-white">
       {/* 1. Sticky Navigation Bar */}
       <nav className="sticky top-0 z-40 border-b border-[#251A3B]/90 bg-[#120D1D]/95 backdrop-blur-md px-4 sm:px-6 py-2.5 shrink-0 flex items-center justify-between gap-3">
-        {/* Brand Logo & Eyebrow (Clickable to scroll to top) */}
+        {/* Brand Logo & Eyebrow */}
         <div
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="flex items-center gap-2.5 shrink-0 cursor-pointer group"
@@ -191,8 +192,8 @@ export const App: React.FC = () => {
         </div>
       </nav>
 
-      {/* 2. Natural Editorial Hero Header (Scrolls out of view when scrolling down) */}
-      <header className="relative border-b border-[#251A3B] bg-gradient-to-b from-[#160F25] via-[#1D142E] to-[#120D1D] px-6 pt-8 pb-7 shrink-0 overflow-hidden">
+      {/* 2. Natural Editorial Hero Header (Cleaned up, no presets row) */}
+      <header className="relative border-b border-[#251A3B] bg-gradient-to-b from-[#160F25] via-[#1D142E] to-[#120D1D] px-6 pt-9 pb-8 shrink-0 overflow-hidden">
         {/* Subtle background ambient mountain glow */}
         <div className="absolute inset-0 pointer-events-none opacity-25 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#E87459] via-[#F5B35C]/30 to-transparent blur-3xl"></div>
 
@@ -210,7 +211,7 @@ export const App: React.FC = () => {
           </h1>
 
           {/* Subtitle */}
-          <p className="text-xs sm:text-sm text-[#D0C4E0] max-w-lg font-normal leading-relaxed mb-5">
+          <p className="text-xs sm:text-sm text-[#D0C4E0] max-w-lg font-normal leading-relaxed mb-6">
             Agentic DAG decomposition, real-time visual graph synthesis, and consequential human-in-the-loop governance.
           </p>
 
@@ -246,38 +247,13 @@ export const App: React.FC = () => {
               )}
             </button>
           </div>
-
-          {/* Preset Scenarios */}
-          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-xs">
-            <span className="text-[11px] font-medium text-[#A394B8]">Presets:</span>
-            <button
-              onClick={() => {
-                const text = 'Onboard Maya as Backend Engineer starting Monday';
-                setObjective(text);
-                handleCreateWorkflow(text);
-              }}
-              className="px-3 py-1 rounded-full bg-[#1D142E] hover:bg-[#251A3B] border border-[#362752] text-[#D0C4E0] text-[11px] transition-colors flex items-center gap-1.5"
-            >
-              <span>✦ Employee Onboarding (HITL Laptop + Slack)</span>
-            </button>
-            <button
-              onClick={() => {
-                const text = 'Provision production environment and deploy backend API';
-                setObjective(text);
-                handleCreateWorkflow(text);
-              }}
-              className="px-3 py-1 rounded-full bg-[#1D142E] hover:bg-[#251A3B] border border-[#362752] text-[#D0C4E0] text-[11px] transition-colors flex items-center gap-1.5"
-            >
-              <span>🚀 Cloud Infrastructure & Deployment</span>
-            </button>
-          </div>
         </div>
       </header>
 
       {/* 3. Main Split-Screen Workspace (Full height viewport when scrolled down) */}
       <main
         id="workspace-view"
-        className="w-full h-[calc(100vh-53px)] min-h-[600px] flex flex-col relative shrink-0 overflow-hidden"
+        className="w-full h-[calc(100vh-53px)] min-h-[620px] flex flex-col relative shrink-0 overflow-hidden"
       >
         {/* Navigation / Layout Toolbar */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-2 border-b border-[#251A3B] bg-[#120D1D] z-20 shrink-0">
@@ -315,7 +291,7 @@ export const App: React.FC = () => {
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>Text Feed & Audit</span>
+                <span>Side Panel & Settings</span>
               </button>
             </div>
 
@@ -338,51 +314,56 @@ export const App: React.FC = () => {
           </div>
         </div>
 
-        {/* View Contents: Side-by-Side Graph + Live Feed */}
+        {/* View Contents: Side-by-Side Graph + Live Feed / Settings */}
         <div className="flex-1 relative overflow-hidden bg-[#0E0917]">
-          {!workflow ? (
-            <div className="h-full flex flex-col items-center justify-center p-8 text-center">
-              <div className="w-16 h-16 rounded-3xl bg-[#F5B35C]/10 border border-[#F5B35C]/30 flex items-center justify-center text-[#F5B35C] mb-4 shadow-[0_0_30px_rgba(245,179,92,0.15)]">
-                <Compass className="w-8 h-8 animate-spin-slow" />
-              </div>
-              <h3 className="text-lg font-bold text-white tracking-wide">No Active Workflow</h3>
-              <p className="text-xs text-[#A394B8] max-w-md mt-1.5 leading-relaxed">
-                Click <strong>"Plan & Orchestrate"</strong> or select a preset scenario above to convert a plain-English objective into a live interactive Directed Acyclic Graph side-by-side with real-time text narrative.
-              </p>
-            </div>
-          ) : (
-            <div className="w-full h-full flex flex-row overflow-hidden">
-              {/* Left Side: Directed Acyclic Graph Canvas */}
-              {(layoutMode === 'split' || layoutMode === 'canvas-only') && (
-                <div className="flex-1 h-full relative overflow-hidden">
+          <div className="w-full h-full flex flex-row overflow-hidden">
+            {/* Left Side: Directed Acyclic Graph Canvas */}
+            {(layoutMode === 'split' || layoutMode === 'canvas-only') && (
+              <div className="flex-1 h-full relative overflow-hidden">
+                {workflow && workflow.tasks.length > 0 ? (
                   <WorkflowGraph
                     tasks={workflow.tasks}
                     selectedTask={selectedTask}
                     onSelectTask={(task) => setSelectedTask(task)}
                   />
-                </div>
-              )}
+                ) : (
+                  <div className="h-full flex flex-col items-center justify-center p-8 text-center bg-[#0E0917]">
+                    <div className="w-16 h-16 rounded-3xl bg-[#F5B35C]/10 border border-[#F5B35C]/30 flex items-center justify-center text-[#F5B35C] mb-4 shadow-[0_0_30px_rgba(245,179,92,0.15)]">
+                      <Compass className="w-8 h-8 animate-spin-slow" />
+                    </div>
+                    <h3 className="text-lg font-bold text-white tracking-wide">Interactive DAG Canvas Ready</h3>
+                    <p className="text-xs text-[#A394B8] max-w-md mt-1.5 leading-relaxed">
+                      Enter an objective above or choose a preset in the side panel settings to synthesize and orchestrate your autonomous agentic DAG.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
 
-              {/* Right Side: Live Text Execution Stream & Narrative */}
-              {(layoutMode === 'split' || layoutMode === 'feed-only') && (
-                <div
-                  className={`${
-                    layoutMode === 'split' ? 'w-[400px] xl:w-[460px]' : 'flex-1 max-w-4xl mx-auto'
-                  } h-full shrink-0 relative overflow-hidden`}
-                >
-                  <LiveExecutionFeed
-                    tasks={workflow.tasks}
-                    auditLogs={workflow.audit_logs}
-                    selectedTask={selectedTask}
-                    onSelectTask={(task) => setSelectedTask(task)}
-                    onApprove={handleApprove}
-                    onReject={handleReject}
-                    workflowStatus={workflow.status}
-                  />
-                </div>
-              )}
-            </div>
-          )}
+            {/* Right Side: Live Text Execution Stream & Settings Box */}
+            {(layoutMode === 'split' || layoutMode === 'feed-only') && (
+              <div
+                className={`${
+                  layoutMode === 'split' ? 'w-[420px] xl:w-[480px]' : 'flex-1 max-w-4xl mx-auto'
+                } h-full shrink-0 relative overflow-hidden`}
+              >
+                <LiveExecutionFeed
+                  tasks={workflow?.tasks || []}
+                  auditLogs={workflow?.audit_logs || []}
+                  selectedTask={selectedTask}
+                  onSelectTask={(task) => setSelectedTask(task)}
+                  onApprove={handleApprove}
+                  onReject={handleReject}
+                  workflowStatus={workflow?.status || 'idle'}
+                  onSelectPreset={(presetObjective) => {
+                    setObjective(presetObjective);
+                    handleCreateWorkflow(presetObjective);
+                  }}
+                  initialTab={workflow ? 'story' : 'settings'}
+                />
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Slide-Over Inspector Drawer */}
