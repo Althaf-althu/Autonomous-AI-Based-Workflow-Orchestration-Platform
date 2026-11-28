@@ -50,17 +50,21 @@ Autonomous-AI-Based-Workflow-Orchestration-Platform/
 
 ### 1. Start the Backend API
 
-```bash
-# Activate virtual environment
-source .venv/bin/activate
+You can launch the backend with our one-click runner script:
 
-# Launch FastAPI server
-python3 -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
+```bash
+./run_backend.sh
+```
+
+Or manually:
+
+```bash
+./.venv/bin/python3 -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8002 --reload
 ```
 
 The API will be live at:
-- **Health check**: `http://localhost:8000/api/health`
-- **Interactive Swagger Docs**: `http://localhost:8000/docs`
+- **Health check**: `http://localhost:8002/api/health`
+- **Interactive Swagger Docs**: `http://localhost:8002/docs`
 
 ### 2. Start the Frontend Visual Canvas
 
@@ -82,3 +86,5 @@ The platform comes with a **built-in smart planner and mock tools** so it runs r
 To enable live LLM planning or cloud databases (all 100% free with no credit card required):
 1. **OpenRouter**: Open `config/.env` and paste your key from [openrouter.ai/keys](https://openrouter.ai/keys) into `OPENROUTER_API_KEY`.
 2. **Supabase**: Paste your Supabase URI connection string into `DATABASE_URL`.
+3. **Slack / GitHub**: Add your `SLACK_WEBHOOK_URL` or `GITHUB_ACCESS_TOKEN` for real live integrations.
+
