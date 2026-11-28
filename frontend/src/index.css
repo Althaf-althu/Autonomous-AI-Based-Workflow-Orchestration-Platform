@@ -17,24 +17,30 @@ html, body, #root {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #090D16;
+  background-color: #0D0C0A;
+  color: #FBF8F3;
 }
 
-/* Custom scrollbars */
+::selection {
+  background-color: #C28E52;
+  color: #0D0C0A;
+}
+
+/* Custom deer-toned scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B101D;
+  background: #171513;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: #332C25;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #4D4238;
 }

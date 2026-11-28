@@ -7,11 +7,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: {
-          bg: "#0B0F19",
-          card: "#111827",
-          border: "#1F2937",
-          hover: "#374151"
+        deer: {
+          bg: "#0D0C0A",          // Deep obsidian black
+          surface: "#171513",     // Warm charcoal surface
+          card: "#1F1B17",        // Warm espresso card
+          hover: "#2A241F",       // Hover state
+          border: "#332C25",      // Subtle fawn-charcoal border
+          borderLight: "#4D4238", // Lighter border
+          fawn: "#C28E52",        // Golden fawn / light brown accent
+          fawnHover: "#D4A066",   // Hover fawn
+          tan: "#DEB887",         // Light honey tan
+          cream: "#FBF8F3",       // Warm white / ivory
+          muted: "#A89B8C",       // Muted fawn-grey text
+          white: "#FFFFFF",       // Crisp white spotted accent
         }
       },
       fontFamily: {

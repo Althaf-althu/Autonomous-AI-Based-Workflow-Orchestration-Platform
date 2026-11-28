@@ -25,16 +25,17 @@ export const AnimatedEdge: React.FC<EdgeProps> = ({
   const isActive = (data as any)?.isActive;
   const isCompleted = (data as any)?.isCompleted;
 
-  let strokeColor = '#334155'; // subtle slate-700
+  // Spotted Deer Palette: Warm Charcoal, Golden Fawn, and Crisp White spots
+  let strokeColor = '#383027'; // subtle warm espresso-charcoal
   let strokeDasharray = '5,5';
   let animationClass = '';
 
   if (isActive) {
-    strokeColor = '#6366F1'; // indigo-500
+    strokeColor = '#DEB887'; // warm golden fawn
     strokeDasharray = '8,4';
     animationClass = 'animate-[dash_1s_linear_infinite]';
   } else if (isCompleted) {
-    strokeColor = '#10B981'; // emerald-500
+    strokeColor = '#C28E52'; // deer fawn tan
     strokeDasharray = 'none';
   }
 
@@ -53,8 +54,9 @@ export const AnimatedEdge: React.FC<EdgeProps> = ({
         className={animationClass}
       />
       {isActive && (
-        <circle r="3.5" fill="#818CF8">
-          <animateMotion dur="1.5s" repeatCount="indefinite" path={edgePath} />
+        /* White spot moving forward along the path */
+        <circle r="4" fill="#FFFFFF" filter="drop-shadow(0 0 4px rgba(255,255,255,0.8))">
+          <animateMotion dur="1.4s" repeatCount="indefinite" path={edgePath} />
         </circle>
       )}
     </>

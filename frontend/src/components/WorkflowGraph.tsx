@@ -58,7 +58,7 @@ function getLayoutedElements(tasks: Task[], selectedTask: Task | null, onSelect:
         source: depId,
         target: task.id,
         type: 'animatedEdge',
-        markerEnd: { type: MarkerType.ArrowClosed, color: isUpstreamCompleted ? '#10B981' : '#475569' },
+        markerEnd: { type: MarkerType.ArrowClosed, color: isUpstreamCompleted ? '#C28E52' : '#4D4238' },
         data: {
           isActive: isUpstreamRunning || task.status === 'running',
           isCompleted: isUpstreamCompleted && task.status === 'completed',
@@ -99,7 +99,7 @@ export const WorkflowGraph: React.FC<WorkflowGraphProps> = ({
   }, [tasks, selectedTask, onSelectTask]);
 
   return (
-    <div className="w-full h-full relative bg-[#090D16]">
+    <div className="w-full h-full relative bg-[#0D0C0A]">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -111,19 +111,20 @@ export const WorkflowGraph: React.FC<WorkflowGraphProps> = ({
         maxZoom={1.5}
         proOptions={{ hideAttribution: true }}
       >
-        <Background variant={BackgroundVariant.Dots} gap={24} size={1.2} color="#1E293B" />
-        <Controls className="!bg-[#111827] !border-slate-800 !text-slate-200 fill-slate-200" />
+        {/* Spotted deer spotted pattern across deep dark canvas */}
+        <Background variant={BackgroundVariant.Dots} gap={26} size={1.6} color="rgba(222, 184, 135, 0.22)" />
+        <Controls className="!bg-[#171513] !border-[#332C25] !text-[#DEB887] fill-[#DEB887]" />
         <MiniMap
           nodeColor={(n: any) => {
             const status = n.data?.task?.status;
-            if (status === 'completed') return '#10B981';
-            if (status === 'running') return '#6366F1';
-            if (status === 'waiting_approval') return '#F59E0B';
-            if (status === 'failed') return '#F43F5E';
-            return '#334155';
+            if (status === 'completed') return '#C28E52';
+            if (status === 'running') return '#DEB887';
+            if (status === 'waiting_approval') return '#E5A044';
+            if (status === 'failed') return '#C85547';
+            return '#332C25';
           }}
-          className="!bg-[#111827] !border-slate-800 !rounded-lg"
-          maskColor="rgba(9, 13, 22, 0.7)"
+          className="!bg-[#171513] !border-[#332C25] !rounded-lg"
+          maskColor="rgba(13, 12, 10, 0.75)"
         />
       </ReactFlow>
     </div>
